@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/Aaryan1524/Visualize"><img src="assets/stat-stars.svg" width="24%" alt="2,015 ★ — Visualize stars in 33 days"></a>
-  <a href="https://github.com/Aaryan1524"><img src="assets/stat-contributions.svg" width="24%" alt="2,420 — contributions this year"></a>
+  <a href="https://github.com/Aaryan1524"><img src="assets/stat-contributions.svg" width="24%" alt="2,424 — contributions this year"></a>
   <a href="https://github.com/ozr0013/AccountableAI"><img src="assets/stat-calhacks.svg" width="24%" alt="1st — Cal Hacks 13.0 · Microsoft track"></a>
   <a href="https://arxiv.org/abs/2608.15273"><img src="assets/stat-arxiv.svg" width="24%" alt="arXiv — first-author paper, 2026"></a>
 </p>
@@ -93,7 +93,7 @@
 <a id="tapas"></a>
 <p><img src="assets/title-tapas.svg" width="100%" alt="Tapas (tapas — sustained effort)"></p>
 
-<p align="center"><img src="assets/tapas.svg" width="100%" alt="Commits by project, Jan – Dec 2026: 1,462 across 36 public repositories, plus 539 private contributions. Umber is everything else. Largest layers: Visualize (250), Recursive Commits (188), AccountableAI (123), Flow (122), Te Vārtā (119), Litigence (93), FocusLedger (75)."></p>
+<p align="center"><img src="assets/tapas.svg" width="100%" alt="Commits by project, Jan – Dec 2026: 1,466 across 36 public repositories, plus 539 private contributions. Umber is everything else. Largest layers: Visualize (250), Recursive Commits (188), AccountableAI (123), Flow (122), Te Vārtā (119), Litigence (93), FocusLedger (75)."></p>
 
 <!-- TAPAS:END -->
 
