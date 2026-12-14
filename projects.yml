@@ -30,17 +30,17 @@ hero:
       link: { label: REZT, url: "https://rezt.dev" }
     - text: " · FIU CS ’27"
 
-# Four gallery-label stats. {stars} and {visitors} (best 14 days, see Sākṣī) are live.
+# Four gallery-label stats. {stars} and {views} (every recorded day of Visualize traffic, growing nightly) are live.
 stats:
   - key: stars
     number: "{stars}"
     label: "Visualize stars in {age} days"
     short: "stars in {age} days"
     url: https://github.com/Aaryan1524/Visualize
-  - key: visitors
-    number: "{visitors}"
-    label: "Visualize visitors in 14 days"
-    short: "visitors in 14 days"
+  - key: views
+    number: "{views}"
+    label: "Visualize views since {views_since}"
+    short: "views since {views_since}"
     url: "#saksi"
   - key: calhacks
     number: "1st"

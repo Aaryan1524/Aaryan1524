@@ -15,7 +15,7 @@ from __future__ import annotations
 import io
 import json
 import sys
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
 import yaml
@@ -153,20 +153,25 @@ def main() -> int:
     stroke, _ = art("stroke.webp")
 
     # ── Stats ──
-    best14 = ledger.get("saksi_best") or {}
-    numbers = {"stars": f"{stars:,}", "visitors": f"{int(best14.get('visitors', 0)):,}"}
-    labels = {s["key"]: s["label"].format(age=age) for s in cfg["stats"]}
+    # Total Visualize page views: every day the nightly build has saved before GitHub's 14-day window drops it.
+    vis_repo = (cfg.get("saksi") or {}).get("repo", "")
+    by_day = ((ledger.get("traffic") or {}).get(vis_repo) or {}).get("views_by_day") or {}
+    views_total = sum(int(d.get("count", 0)) for d in by_day.values())
+    first_day = date.fromisoformat(min(by_day)) if by_day else now.date()
+    since = f"{first_day.strftime('%b')} {first_day.day}"
+    numbers = {"stars": f"{stars:,}", "views": f"{views_total:,}"}
+    labels = {s["key"]: s["label"].format(age=age, views_since=since) for s in cfg["stats"]}
     nums = {s["key"]: s["number"].format(**numbers) for s in cfg["stats"]}
     pictures = {
         "stars": (*encoded(star_img, 380), 40, True),
-        "visitors": (*art("eye.webp", 120), 40, False),
+        "views": (*art("eye.webp", 120), 40, False),
         "calhacks": (*art("laurel.webp", 120), 40, False),
         "arxiv": (*art("paper.webp", 120), 40, False),
     }
     alts = {}
     for i, s in enumerate(cfg["stats"]):
         data, size, h, star = pictures[s["key"]]
-        short = s.get("short", "").format(age=age) or None
+        short = s.get("short", "").format(age=age, views_since=since) or None
         svg = ra.stat(data, size, h, nums[s["key"]], labels[s["key"]], first=(i == 0), star=star, short=short)
         write(ROOT / "assets" / f"stat-{s['key']}.svg", svg, changed)
         alts[s["key"]] = f"{nums[s['key']]}{' ★' if star else ''} — {labels[s['key']]}"

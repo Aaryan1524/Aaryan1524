@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/Aaryan1524/Visualize"><img src="assets/stat-stars.svg" width="24%" alt="2,017 ★ — Visualize stars in 33 days"></a>
-  <a href="#saksi"><img src="assets/stat-visitors.svg" width="24%" alt="10,848 — Visualize visitors in 14 days"></a>
+  <a href="#saksi"><img src="assets/stat-views.svg" width="24%" alt="18,750 — Visualize views since Nov 30"></a>
   <a href="https://github.com/ozr0013/AccountableAI"><img src="assets/stat-calhacks.svg" width="24%" alt="1st — Cal Hacks 13.0 · Microsoft track"></a>
   <a href="https://arxiv.org/abs/2608.15273"><img src="assets/stat-arxiv.svg" width="24%" alt="arXiv — first-author paper, 2026"></a>
 </p>
