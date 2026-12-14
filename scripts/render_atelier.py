@@ -94,43 +94,54 @@ def title(numeral: str, word: str, deva: str, gloss: str, stroke: bytes) -> str:
 
 # ── Sākṣī: proof of use, from GitHub traffic ─────────────────────────────────
 
-def saksi(fortnight: dict, rows: list[tuple[str, int]], strokes: bytes, strokes_size: tuple[int, int]) -> str:
+def saksi(fortnight: dict, rows: list[tuple[str, int]], strokes: bytes, strokes_size: tuple[int, int],
+          emblem: bytes, emblem_size: tuple[int, int]) -> str:
+    """Visualize's traffic: the repo is named and pictured, so it never reads as profile stats."""
     W = 840
     row = 30
-    top = 44
-    H = max(top + row * len(rows), 250) + 14
+    top = 58
+    H = max(top + row * len(rows), 268) + 14
     ratio = fortnight["cloners"] / max(1, fortnight["visitors"])
     share = f"1 in {round(1 / ratio)}" if ratio >= 0.1 else f"{ratio:.0%}"
-    when = f"{_md(fortnight['from'])} – {_md(fortnight['to'])}" if fortnight.get("from") else "busiest 14 days"
+    when = f"{_md(fortnight['from'])} – {_md(fortnight['to'])}" if fortnight.get("from") else ""
+    sub = f"busiest 14 days{', ' + when if when else ''}"
     figs = [
-        (f"{fortnight['visitors']:,}", "unique visitors", "ink"),
-        (f"{fortnight['cloners']:,}", "unique cloners", "ink"),
+        (f"{fortnight['visitors']:,}", "unique visitors to the repo", "ink"),
+        (f"{fortnight['cloners']:,}", "unique people cloned it", "ink"),
         (share, "visitors cloned it to run it", "gold"),
     ]
-    body = [f'<text x="0" y="22" class="k">Visualize · busiest 14 days ({escape(when)})</text>']
+    ew = emblem_size[0] * 30 / emblem_size[1]
+    name_x = ew + 10
+    body = [
+        _img(emblem, 0, 2, ew, 30),
+        f'<text x="{name_x:.1f}" y="23" class="h">Visualize</text>',
+        f'<text x="{name_x:.1f}" y="42" class="k">{escape(sub[0].upper() + sub[1:])}</text>',
+    ]
     for i, (n, label, tone) in enumerate(figs):
-        y = 76 + i * 68
+        y = 98 + i * 64
         body.append(f'<text x="0" y="{y}" class="f {tone}">{escape(n)}</text>')
         body.append(f'<text x="0" y="{y + 21}" class="l">{escape(label)}</text>')
     sx = 452
     sw = 340
-    body.append(f'<text x="{sx - 118}" y="22" class="k">Where they came from</text>')
+    body.append(f'<text x="{sx - 118}" y="23" class="k">How people found Visualize</text>')
     body.append(_img(strokes, sx, top, sw, sw * strokes_size[1] / strokes_size[0]))
     mx = max(1, max(v for _, v in rows))
     for i, (name, v) in enumerate(rows):
         y = top + i * row + row / 2 + 4.5
         body.append(f'<text x="{sx - 12}" y="{y:.1f}" text-anchor="end" class="r">{escape(name)}</text>')
         body.append(f'<text x="{sx + max(36 / 1000 * sw, sw * v / mx) + 8:.1f}" y="{y:.1f}" class="v">{v:,}</text>')
-    css = (f".k{{font-family:{SANS};font-size:12.5px;fill:var(--muted)}}"
+    css = (f".h{{font-family:{SANS};font-weight:600;font-size:18px;letter-spacing:-0.2px;fill:var(--ink)}}"
+           f".k{{font-family:{SANS};font-size:12.5px;fill:var(--muted)}}"
            f".f{{font-family:{SANS};font-weight:600;font-size:34px;letter-spacing:-0.8px}}"
            ".ink{fill:var(--ink)} .gold{fill:var(--gold)}"
            f".l{{font-family:{SANS};font-size:12.5px;fill:var(--ink2)}}"
            f".r{{font-family:{SANS};font-weight:500;font-size:12.5px;fill:var(--ink2)}}"
            f".v{{font-family:{SANS};font-size:12px;fill:var(--muted)}}")
-    label = (f"Visualize, busiest 14 days: {fortnight['visitors']:,} unique visitors, {fortnight['cloners']:,} unique cloners "
-             f"({share} visitors cloned it). Top sources: " + ", ".join(f"{n} {v:,}" for n, v in rows) + ".")
-    return _svg(W, H, {"sans-semibold": "".join(n for n, _, _ in figs),
-                       "sans": "Visualize · busiest 14 days ()" + when + "".join(l for _, l, _ in figs) + "Where they came from"
+    label = (f"Visualize, busiest 14 days{' (' + when + ')' if when else ''}: {fortnight['visitors']:,} unique visitors to the repo, "
+             f"{fortnight['cloners']:,} unique people cloned it ({share} visitors). How people found Visualize: "
+             + ", ".join(f"{n} {v:,}" for n, v in rows) + ".")
+    return _svg(W, H, {"sans-semibold": "Visualize" + "".join(n for n, _, _ in figs),
+                       "sans": sub[0].upper() + sub + "".join(l for _, l, _ in figs) + "How people found Visualize"
                                + "".join(f"{v:,}" for _, v in rows),
                        "sans-medium": "".join(n for n, _ in rows)}, css, body, label)
 

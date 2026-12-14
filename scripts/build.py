@@ -186,7 +186,7 @@ def main() -> int:
         rows = sorted(merged.items(), key=lambda kv: -kv[1])[:8]
         strokes = paint_data.referrer_strokes(rows, width=1000, row_h=88)
         data, size = encoded(strokes, 760, 82)
-        svg = ra.saksi(best, rows, data, size)
+        svg = ra.saksi(best, rows, data, size, *art("plate-visualize.webp", 90))
         write(ROOT / "assets" / "saksi.svg", svg, changed)
         saksi_alt = svg.split('aria-label="', 1)[1].split('"', 1)[0]
 

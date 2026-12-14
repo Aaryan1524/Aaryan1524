@@ -52,7 +52,7 @@ sections:
   pancaratna: { numeral: "१", word: "Pañcaratna", deva: "पञ्चरत्न", gloss: "selected work" }
   abhyasa:    { numeral: "२", word: "Abhyāsa",    deva: "अभ्यास",   gloss: "other projects" }
   jijnasa:    { numeral: "३", word: "Jijñāsā",    deva: "जिज्ञासा",  gloss: "what's next" }
-  saksi:      { numeral: "४", word: "Sākṣī",      deva: "साक्षी",    gloss: "proof of use" }
+  saksi:      { numeral: "४", word: "Sākṣī",      deva: "साक्षी",    gloss: "Visualize in the wild" }
 
 # --- १ Pañcaratna: five main works, each with an oil plate ------------------
 flagships:

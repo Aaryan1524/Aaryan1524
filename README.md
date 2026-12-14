@@ -70,7 +70,7 @@
 
 <p><img src="assets/art/dab-javascript.webp" height="12" alt="JavaScript">&nbsp; <b><a href="https://github.com/Aaryan1524/UnslopAI">UnslopAI</a></b> &nbsp;<sub>JavaScript · 17 days</sub><br><sub>Visual-DNA extraction, style-tile checkpoints and 8-axis design QA for agents.</sub></p>
 
-<p><img src="assets/art/dab-python.webp" height="12" alt="Python">&nbsp; <b><a href="https://github.com/Aaryan1524/EOAI">EOAI</a></b> &nbsp;<sub>Python · 22 days</sub><br><sub>Independent implementation of the GUARD paper: a pre-registered, blind test of regret-guided self-improvement on a stateful enterprise-operations agent, scored by an oracle the improver can&#x27;t see.</sub></p>
+<p><img src="assets/art/dab-python.webp" height="12" alt="Python">&nbsp; <b><a href="https://github.com/Aaryan1524/EOAI">EOAI</a></b> &nbsp;<sub>Python · 23 days</sub><br><sub>Independent implementation of the GUARD paper: a pre-registered, blind test of regret-guided self-improvement on a stateful enterprise-operations agent, scored by an oracle the improver can&#x27;t see.</sub></p>
 
 <p><img src="assets/art/dab-rust.webp" height="12" alt="Rust">&nbsp; <b><a href="https://github.com/Aaryan1524/ReccursiveCommits">Recursive Commits</a></b> &nbsp;<sub>Rust · 2 months</sub><br><sub>Offline-first Rust CLI that schedules verified changes across Git repositories.</sub></p>
 
@@ -119,9 +119,9 @@
 <!-- SAKSI:START -->
 
 <a id="saksi"></a>
-<p><img src="assets/title-saksi.svg" width="100%" alt="Sākṣī (proof of use)"></p>
+<p><img src="assets/title-saksi.svg" width="100%" alt="Sākṣī (Visualize in the wild)"></p>
 
-<p><a href="https://github.com/Aaryan1524/Visualize"><img src="assets/saksi.svg" width="100%" alt="Visualize, busiest 14 days: 10,848 unique visitors, 3,616 unique cloners (1 in 3 visitors cloned it). Top sources: Reddit 1,839, X 1,520, Google 1,098, GitHub 389, YouTube 149, Threads 82, Trendshift 59, Hacker News 42."></a></p>
+<p><a href="https://github.com/Aaryan1524/Visualize"><img src="assets/saksi.svg" width="100%" alt="Visualize, busiest 14 days (Nov 30 – Dec 13): 10,848 unique visitors to the repo, 3,616 unique people cloned it (1 in 3 visitors). How people found Visualize: Reddit 1,839, X 1,520, Google 1,098, GitHub 389, YouTube 149, Threads 82, Trendshift 59, Hacker News 42."></a></p>
 
 <!-- SAKSI:END -->
 
