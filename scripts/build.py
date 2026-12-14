@@ -178,8 +178,9 @@ def main() -> int:
         slabels = [(n, x * k, y * k) for n, x, y in slabels]
         month_names = [paint_data.MONTHS[int(m["month"][5:7]) - 1] for m in strata]
         year = strata[-1]["month"][:4]
+        private = f", plus {st['private']:,} private contributions" if st["private"] else ""  # hidden without a personal token
         caption = (f"Commits by project, {month_names[0]} – {month_names[-1]} {year}: {st['commits']:,} across "
-                   f"{st['projects']} public repositories, plus {st['private']:,} private contributions. Umber is everything else.")
+                   f"{st['projects']} public repositories{private}. Umber is everything else.")
         tapas_alt = caption + " Largest layers: " + ", ".join(f"{n} ({c})" for n, c in st["top"]) + "."
         write(ROOT / "assets" / "tapas.svg", ra.tapas(data, size, slabels, st["colours"], month_names, caption), changed)
 
