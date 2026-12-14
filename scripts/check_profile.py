@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SVG_LIMIT = 180 * 1024
 SECTIONS = ("HERO", "STATS", "PANCARATNA", "ABHYASA", "JIJNASA", "SAKSI", "FOOTER")
-PLATES = [f"stat-{k}.svg" for k in ("stars", "startups", "calhacks", "arxiv")] + \
+PLATES = [f"stat-{k}.svg" for k in ("stars", "forks", "calhacks", "arxiv")] + \
          [f"title-{k}.svg" for k in ("pancaratna", "abhyasa", "jijnasa", "saksi")] + \
          ["saksi.svg", "signature.svg"]
 

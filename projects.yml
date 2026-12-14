@@ -22,29 +22,35 @@ traffic_repos:
 hero:
   tagline: "Building AI agents that explain visually and improve themselves."
   credits:
-    - text: "Creator of "
+    - text: "Incoming AI Engineer at "
+      link: { label: "Litigence AI", url: "https://litigence.com" }
+    - text: " (Jan ’27) · Creator of "
       link: { label: Visualize, url: "https://github.com/Aaryan1524/Visualize" }
-    - text: " · Founder of REZT · Co-founder of "
-      link: { label: "Te Vārtā", url: "https://www.tevarta.com" }
+    - text: " · Founder of "
+      link: { label: REZT, url: "https://rezt.dev" }
     - text: " · FIU CS ’27"
 
-# Four gallery-label stats. {stars} and {contributions} are live.
+# Four gallery-label stats. {stars} and {forks} are live.
 stats:
   - key: stars
     number: "{stars}"
     label: "Visualize stars in {age} days"
+    short: "stars in {age} days"
     url: https://github.com/Aaryan1524/Visualize
-  - key: startups
-    number: "2"
-    label: "startups · founder & co-founder"
-    url: https://aaryangajula.com
+  - key: forks
+    number: "{forks}"
+    label: "forks of Visualize"
+    short: "forks"
+    url: https://github.com/Aaryan1524/Visualize/forks
   - key: calhacks
     number: "1st"
     label: "Cal Hacks 13.0 · Microsoft track"
+    short: "Cal Hacks 13.0"
     url: https://github.com/ozr0013/AccountableAI
   - key: arxiv
     number: "arXiv"
     label: "first-author paper, 2026"
+    short: "first-author paper"
     url: https://arxiv.org/abs/2608.15273
 
 # --- Section titles: Devanagari numeral, Ballet word, Devanagari, gloss ----
@@ -65,52 +71,38 @@ flagships:
     desc: "Compiles a one-line prompt into a standalone Three.js 3D CAD model or 2D tactile simulation, with Kokoro narration and headless visual QA."
     credit: "Agent Skill"
     stack:
-      - [Three.js, "https://threejs.org"]
-      - [WebGL, "https://www.khronos.org/webgl/"]
-      - [Kokoro TTS, "https://huggingface.co/hexgrad/Kokoro-82M"]
-      - [Claude Code, "https://claude.com/claude-code"]
-      - [Codex, "https://github.com/openai/codex"]
-      - [Antigravity, "https://antigravity.google"]
+      - [Three.js, null]
+      - [WebGL, null]
+      - [Kokoro TTS, null]
+      - [Claude Code, null]
+      - [Codex, null]
+      - [Antigravity, null]
       - ["live ↗", "https://aaryan1524.github.io/Visualize"]
 
-  - title: REZT
-    url: https://aaryangajula.com
-    plate: plate-rezt.webp
-    plate_alt: "REZT — oil study of an hourglass"
-    desc: "A macOS SwiftUI companion and hosted dashboard that tracks Claude Code, Codex and Antigravity five-hour usage windows, with Telegram and Mac reset alerts. Zero tokens stored."
-    credit: "Founder & CEO · live beta"
+  - title: EOAI
+    url: https://github.com/Aaryan1524/EOAI
+    plate: plate-eoai.webp
+    plate_alt: "EOAI — oil study of a sealed envelope: a pre-registered study, sealed before the results"
+    desc: "Independent implementation of the GUARD paper, tested blind. On 30 fresh tasks scored by an oracle the improver can't see, GUARD lifted the pass rate from 76.7% to 85.6% (+8.9 pp, p = 0.094), but beat naive self-improvement by only +3.3 pp (p = 0.56). Pre-registered, with the null result reported in full."
+    credit: "Research · pre-registered study"
     stack:
-      - [Python, "https://www.python.org"]
-      - [SwiftUI, "https://developer.apple.com/xcode/swiftui/"]
-      - [SQLite, "https://sqlite.org"]
-      - [QStash, "https://upstash.com/docs/qstash"]
-      - [Telegram, "https://core.telegram.org/bots"]
-
-  - title: "Te Vārtā"
-    url: https://www.tevarta.com
-    plate: plate-tevarta.webp
-    plate_alt: "Te Vārtā — oil study of a knowledge graph"
-    desc: "A personal news-intelligence engine built on a Neo4j entity-relation knowledge graph. LLMs run only at the presentation layer."
-    credit: "Co-founder"
-    stack:
-      - [Neo4j, "https://neo4j.com"]
-      - [FastAPI, "https://fastapi.tiangolo.com"]
-      - [PostgreSQL, "https://www.postgresql.org"]
-      - [Claude API, "https://www.anthropic.com/api"]
-      - [Swift, "https://www.swift.org"]
-      - [repository, "https://github.com/Aaryan1524/TeVarta"]
+      - [Python, null]
+      - ["Qwen3 4B (local)", null]
+      - [sign-flip tests, null]
+      - ["GUARD paper ↗", "https://arxiv.org/abs/2611.23476"]
 
   - title: AccountableAI
     url: https://github.com/ozr0013/AccountableAI
     plate: plate-accountable.webp
     plate_alt: "AccountableAI — oil study of a balance scale"
-    desc: "Reliable agent orchestration for enterprise accounts payable: three LangGraph agents read agreements, chase unpaid invoices and audit statements against the bank, while a verifier tries to disprove every alert first and nothing can move money. 9/9 scenarios, 8/8 bad alerts caught."
-    credit: "Winner, Microsoft track · Cal Hacks 13.0"
+    desc: "Reliable agent orchestration for enterprise accounts payable: three LangGraph agents read agreements, chase unpaid invoices and audit statements against the bank, while a verifier tries to disprove every alert and nothing can move money. Handles all 9 planted scenarios and catches 8 of 8 planted bad alerts."
+    credit: "Winner, Microsoft track · Cal Hacks 13.0 · top contributor, 128 of 271 commits"
     stack:
-      - [LangGraph, "https://langchain-ai.github.io/langgraph/"]
-      - [Claude API, "https://www.anthropic.com/api"]
-      - [FastAPI, "https://fastapi.tiangolo.com"]
-      - [SpacetimeDB, "https://spacetimedb.com"]
+      - [LangGraph, null]
+      - [Claude API, null]
+      - [FastAPI, null]
+      - [SpacetimeDB, null]
+      - ["Devpost ↗", "https://devpost.com/software/accountableai"]
       - ["site ↗", "https://tryaccountableai.com"]
 
   - title: RemiVoice
@@ -120,10 +112,25 @@ flagships:
     desc: "A voice-first, dual-agent reminiscence-therapy system — conversation plus image generation — for mild dementia care, built with Dr. Chen Chen at FIU."
     credit: "First author · arXiv:2608.15273"
     stack:
-      - [Flask, "https://flask.palletsprojects.com"]
-      - [Gemini API, "https://ai.google.dev"]
-      - [React, "https://react.dev"]
+      - [Flask, null]
+      - [Gemini API, null]
+      - [React, null]
       - [memory graph, null]
+      - ["paper ↗", "https://arxiv.org/abs/2608.15273"]
+
+  - title: REZT
+    url: https://rezt.dev
+    plate: plate-rezt.webp
+    plate_alt: "REZT — oil study of an hourglass"
+    desc: "A macOS SwiftUI companion and hosted dashboard that tracks Claude Code, Codex and Antigravity five-hour usage windows, with Telegram and Mac reset alerts. Zero tokens stored."
+    credit: "Founder & CEO · live beta"
+    stack:
+      - [Python, null]
+      - [SwiftUI, null]
+      - [SQLite, null]
+      - [QStash, null]
+      - [Telegram, null]
+      - ["site ↗", "https://rezt.dev"]
 
 # --- ४ Jijñāsā: what I'm building toward ------------------------------------
 jijnasa:
@@ -134,16 +141,28 @@ jijnasa:
     plate_alt: "Oil study of an easel whose canvas already holds the figure"
     desc: "Visualize should become the default way an AI agent explains something visually. Someone asks, the right figure appears, and they never need to know Visualize exists. That’s what I’m building toward."
     credit: "Now"
-    link_stack: true
     stack:
       - [Visualize, "https://github.com/Aaryan1524/Visualize"]
       - ["live ↗", "https://aaryan1524.github.io/Visualize"]
-  - title: "Recursive self-improvement"
+
+  - title: Te Vārtā
+    url: https://www.tevarta.com
+    plate: plate-tevarta.webp
+    plate_alt: "Te Vārtā — oil study of a knowledge graph"
+    desc: "In progress: a personal news-intelligence engine designed around a Neo4j entity-relation knowledge graph, with LLMs only at the presentation layer. The waitlist is open."
+    credit: "Co-founder · in progress"
+    stack:
+      - [Neo4j, null]
+      - [FastAPI, null]
+      - [PostgreSQL, null]
+      - [Swift, null]
+      - ["waitlist ↗", "https://www.tevarta.com"]
+
+  - title: Recursive self-improvement
     plate: plate-spiral.webp
     plate_alt: "Oil study of a golden logarithmic spiral"
     desc: "Working out how AI agents can reliably improve themselves, building on EOAI’s pre-registered blind tests of regret-guided self-improvement."
     credit: "Next"
-    link_stack: true
     stack:
       - [EOAI, "https://github.com/Aaryan1524/EOAI"]
       - [AccountableAI, "https://github.com/ozr0013/AccountableAI"]
@@ -152,39 +171,22 @@ jijnasa:
 groups:
   - name: Abhyāsa
     repos:
-      - repo: Aaryan1524/EOAI
-        title: EOAI
-        line: "Independent implementation of the GUARD paper: a pre-registered, blind test of regret-guided self-improvement on a stateful enterprise-operations agent, scored by an oracle the improver can't see."
-      - repo: Aaryan1524/UnslopAI
-        title: UnslopAI
-        line: "Visual-DNA extraction, style-tile checkpoints and 8-axis design QA for agents."
-      - repo: Aaryan1524/ReccursiveCommits
-        title: Recursive Commits
-        line: "Offline-first Rust CLI that schedules verified changes across Git repositories."
-      - repo: Aaryan1524/ShellHacksBench
-        title: ShellHacksBench
-        line: "Benchmarks a hackathon project against 700+ real historical submissions, winners and prize criteria before you pitch."
-      - repo: Aaryan1524/Shadow-PrincetonHacks-Education-Track-
-        title: Shadow
-        line: "Meta Ray-Ban smart-glasses coach with real-time CV and audio feedback."
+      - { repo: Aaryan1524/UnslopAI, title: "UnslopAI",
+          line: "Visual-DNA extraction, style-tile checkpoints and 8-axis design QA for agents." }
+      - { repo: Aaryan1524/ReccursiveCommits, title: "Recursive Commits",
+          line: "Offline-first Rust CLI that schedules verified changes across Git repositories." }
+      - { repo: Aaryan1524/ShellHacksBench, title: "ShellHacksBench",
+          line: "Benchmarks a hackathon project against 700+ real historical submissions, winners and prize criteria before you pitch." }
+      - { repo: Aaryan1524/Shadow-PrincetonHacks-Education-Track-, title: "Shadow",
+          line: "Meta Ray-Ban smart-glasses coach with real-time CV and audio feedback." }
+
   - name: More projects
     collapsed: true
     repos:
-      - repo: Aaryan1524/FocusLedger
-        title: FocusLedger
-        line: "Local-only session tracker: on-device Gemma 12B and Apple Vision OCR."
-      - repo: Aaryan1524/ClaudeSentinel
-        title: Claude Sentinel
-        line: "macOS daemon that alerts you the instant your Claude usage window resets."
-      - repo: Aaryan1524/RepoParser
-        title: RepoParser
-        line: "RAG pipeline over an ingested GitHub repository."
-      - repo: Aaryan1524/AI-loan-Repayment-
-        title: AI Loan Repayment
-        line: "Repayment scenario dashboard on Next.js, Supabase and Claude."
-      - repo: Aaryan1524/Personal_trading
-        title: Personal Trading
-        line: "Quantitative market scenario modeling."
+      - { repo: Aaryan1524/FocusLedger, title: "FocusLedger",
+          line: "Local-only session tracker: on-device Gemma 12B and Apple Vision OCR." }
+      - { repo: Aaryan1524/ClaudeSentinel, title: "Claude Sentinel",
+          line: "macOS daemon that alerts you the instant your Claude usage window resets." }
 
 # --- ४ Sākṣī: evidence that people use the work, from GitHub traffic ----------
 saksi:

@@ -153,20 +153,20 @@ def main() -> int:
     stroke, _ = art("stroke.webp")
 
     # ── Stats ──
-    total = int(contrib.get("total", 0))
-    numbers = {"stars": f"{stars:,}", "contributions": f"{total:,}"}
+    numbers = {"stars": f"{stars:,}", "forks": f"{int(vis.get('forks', 0)):,}"}
     labels = {s["key"]: s["label"].format(age=age) for s in cfg["stats"]}
     nums = {s["key"]: s["number"].format(**numbers) for s in cfg["stats"]}
     pictures = {
         "stars": (*encoded(star_img, 380), 40, True),
-        "startups": (*art("plate-rezt.webp", 120), 40, False),
+        "forks": (*art("fork.webp", 120), 40, False),
         "calhacks": (*art("laurel.webp", 120), 40, False),
         "arxiv": (*art("paper.webp", 120), 40, False),
     }
     alts = {}
     for i, s in enumerate(cfg["stats"]):
         data, size, h, star = pictures[s["key"]]
-        svg = ra.stat(data, size, h, nums[s["key"]], labels[s["key"]], first=(i == 0), star=star)
+        short = s.get("short", "").format(age=age) or None
+        svg = ra.stat(data, size, h, nums[s["key"]], labels[s["key"]], first=(i == 0), star=star, short=short)
         write(ROOT / "assets" / f"stat-{s['key']}.svg", svg, changed)
         alts[s["key"]] = f"{nums[s['key']]}{' ★' if star else ''} — {labels[s['key']]}"
 

@@ -12,8 +12,7 @@ from html import escape
 
 ART = "assets/art"
 SECTION_ORDER = ["pancaratna", "abhyasa", "jijnasa", "saksi"]
-# Only links that lead to the project itself; technologies stay plain text.
-PROJECT_LINKS = {"live ↗", "site ↗", "repository"}
+
 DABS = {"Python": "python", "JavaScript": "javascript", "Rust": "rust", "TypeScript": "typescript"}
 
 
@@ -34,7 +33,8 @@ def relative(when: datetime | None, now: datetime) -> str:
 
 
 def _a(label: str, url: str | None) -> str:
-    return f'<a href="{escape(url, quote=True)}">{escape(label)}</a>' if url else escape(label)
+    text = escape(label).replace(" ↗", "&nbsp;↗")  # keep the arrow on its word's line
+    return f'<a href="{escape(url, quote=True)}">{text}</a>' if url else text
 
 
 def _block(name: str, body: str) -> str:
@@ -78,13 +78,13 @@ def title(cfg: dict, key: str) -> str:
 
 def _card(card: dict, side: str, featured: bool = False) -> str:
     alt = escape(card.get("plate_alt", card["title"]), quote=True)
-    size = 'width="56%"' if featured else 'height="180"'
+    # Sized for phones too: a float wider than ~40% of a 390px screen crushes the text beside it.
+    size = 'width="40%"' if featured else 'height="120"'
     img = f'<img src="{ART}/{card["plate"]}" align="{side}" {size} alt="{alt}">'
     if card.get("plate_url"):
         img = f'<a href="{escape(card["plate_url"], quote=True)}">{img}</a>'
-    # Technologies stay plain text; a card whose line lists projects (link_stack) keeps them linked.
-    links = " · ".join(_a(label, url) if (card.get("link_stack") or label in PROJECT_LINKS) else escape(label)
-                       for label, url in card.get("stack") or [])
+    # Technologies carry no URL and stay plain text; only project links (live, site, Devpost…) are linked.
+    links = " · ".join(_a(label, url) for label, url in card.get("stack") or [])
     credit = f'<i>{escape(card["credit"])}</i>' + (f" — {links}" if links else "")
     return (
         f"{img}\n\n"

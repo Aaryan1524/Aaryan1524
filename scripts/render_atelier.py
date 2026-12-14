@@ -49,7 +49,7 @@ def _star(cx: float, cy: float, r: float) -> str:
 # ── Stat labels: four quiet gallery labels in one row ────────────────────────
 
 def stat(art: bytes, art_size: tuple[int, int], art_h: float, number: str, label: str,
-         first: bool, star: bool = False) -> str:
+         first: bool, star: bool = False, short: str | None = None) -> str:
     W, H = 206, 118
     aw = art_size[0] * art_h / art_size[1]
     n_w = tc.measure_text("sans-semibold", number, 28) - 0.7 * (len(number) - 1)
@@ -63,9 +63,15 @@ def stat(art: bytes, art_size: tuple[int, int], art_h: float, number: str, label
     if star:
         body.append(_star(nx + n_w + 10, 70, 7))
     body.append(f'<text x="{W / 2}" y="106" text-anchor="middle" class="l">{escape(label)}</text>')
+    # On a phone the tile renders ~85px wide and 12.5px text shrinks to ~5px: swap in a short label, sized to fit.
+    short = short or label
+    s_size = min(24.0, 196 / max(1.0, tc.measure_text("sans", short, 1)))
+    body.append(f'<text x="{W / 2}" y="110" text-anchor="middle" class="s">{escape(short)}</text>')
     css = (f".n{{font-family:{SANS};font-weight:600;font-size:28px;letter-spacing:-0.7px;fill:var(--ink)}}"
-           f".l{{font-family:{SANS};font-weight:400;font-size:12.5px;letter-spacing:0.06px;fill:var(--muted)}}")
-    return _svg(W, H, {"sans-semibold": number, "sans": label}, css, body, f"{number} {label}")
+           f".l{{font-family:{SANS};font-weight:400;font-size:12.5px;letter-spacing:0.06px;fill:var(--muted)}}"
+           f".s{{display:none;font-family:{SANS};font-weight:400;font-size:{s_size:.1f}px;fill:var(--muted)}}"
+           "@media (max-width:150px){.l{display:none}.s{display:inline}}")
+    return _svg(W, H, {"sans-semibold": number, "sans": label + short}, css, body, f"{number} {label}")
 
 
 # ── Section titles: numeral · Ballet word · Devanagari · (gloss) ─────────────
@@ -82,12 +88,14 @@ def title(numeral: str, word: str, deva: str, gloss: str, stroke: bytes) -> str:
     body.append(f'<text x="{x:.1f}" y="{base}" class="deva">{escape(deva)}</text>')
     x += tc.measure_text("deva", deva, 18) + 16
     body.append(f'<text x="{x:.1f}" y="{base}" class="gloss">({escape(gloss)})</text>')
+    g_big = min(32.0, (W - 8 - x) / max(1.0, tc.measure_text("sans", f"({gloss})", 1)))
     sw = max(150, word_w * 0.72)
     body.append(_img(stroke, word_x + 20, base + 8, sw, 11))
     css = (f".num{{font-family:{DEVA};font-size:20px;fill:var(--gold)}}"
            f".word{{font-family:{BALLET};font-size:54px;fill:var(--ink)}}"
            f".deva{{font-family:{DEVA};font-size:18px;fill:var(--muted)}}"
-           f".gloss{{font-family:{SANS};font-size:15px;letter-spacing:0.15px;fill:var(--muted)}}")
+           f".gloss{{font-family:{SANS};font-size:15px;letter-spacing:0.15px;fill:var(--muted)}}"
+           f"@media (max-width:500px){{.gloss{{font-size:{g_big:.1f}px;letter-spacing:0}}}}")
     return _svg(W, H, {"deva": numeral + deva, "ballet": word, "sans": f"({gloss})"}, css, body,
                 f"{word} ({gloss})")
 
@@ -104,7 +112,7 @@ def saksi(fortnight: dict, rows: list[tuple[str, int]], strokes: bytes, strokes_
     ratio = fortnight["cloners"] / max(1, fortnight["visitors"])
     share = f"1 in {round(1 / ratio)}" if ratio >= 0.1 else f"{ratio:.0%}"
     when = f"{_md(fortnight['from'])} – {_md(fortnight['to'])}" if fortnight.get("from") else ""
-    sub = f"busiest 14 days{', ' + when if when else ''}"
+    sub = f"busiest 14 days{', ' + when if when else ''} · from GitHub's repo traffic data"
     figs = [
         (f"{fortnight['visitors']:,}", "unique visitors to the repo", "ink"),
         (f"{fortnight['cloners']:,}", "unique people cloned it", "ink"),
@@ -115,28 +123,32 @@ def saksi(fortnight: dict, rows: list[tuple[str, int]], strokes: bytes, strokes_
     body = [
         _img(emblem, 0, 2, ew, 30),
         f'<text x="{name_x:.1f}" y="23" class="h">Visualize</text>',
-        f'<text x="{name_x:.1f}" y="42" class="k">{escape(sub[0].upper() + sub[1:])}</text>',
+        f'<text x="{name_x:.1f}" y="46" class="k">{escape(sub[0].upper() + sub[1:])}</text>',
     ]
     for i, (n, label, tone) in enumerate(figs):
         y = 98 + i * 64
-        body.append(f'<text x="0" y="{y}" class="f {tone}">{escape(n)}</text>')
-        body.append(f'<text x="0" y="{y + 21}" class="l">{escape(label)}</text>')
+        body.append(f'<g class="g{i}"><text x="0" y="{y}" class="f {tone}">{escape(n)}</text>'
+                    f'<text x="0" y="{y + 21}" class="l">{escape(label)}</text></g>')
     sx = 452
     sw = 340
-    body.append(f'<text x="{sx - 118}" y="23" class="k">How people found Visualize</text>')
+    body.append(f'<g class="rc"><text x="{sx - 118}" y="23" class="k">How people found Visualize</text>')
     body.append(_img(strokes, sx, top, sw, sw * strokes_size[1] / strokes_size[0]))
     mx = max(1, max(v for _, v in rows))
     for i, (name, v) in enumerate(rows):
         y = top + i * row + row / 2 + 4.5
         body.append(f'<text x="{sx - 12}" y="{y:.1f}" text-anchor="end" class="r">{escape(name)}</text>')
         body.append(f'<text x="{sx + max(36 / 1000 * sw, sw * v / mx) + 8:.1f}" y="{y:.1f}" class="v">{v:,}</text>')
+    body.append('</g>')
     css = (f".h{{font-family:{SANS};font-weight:600;font-size:18px;letter-spacing:-0.2px;fill:var(--ink)}}"
            f".k{{font-family:{SANS};font-size:12.5px;fill:var(--muted)}}"
            f".f{{font-family:{SANS};font-weight:600;font-size:34px;letter-spacing:-0.8px}}"
            ".ink{fill:var(--ink)} .gold{fill:var(--gold)}"
            f".l{{font-family:{SANS};font-size:12.5px;fill:var(--ink2)}}"
            f".r{{font-family:{SANS};font-weight:500;font-size:12.5px;fill:var(--ink2)}}"
-           f".v{{font-family:{SANS};font-size:12px;fill:var(--muted)}}")
+           f".v{{font-family:{SANS};font-size:12px;fill:var(--muted)}}"
+           "@media (max-width:520px){.rc{display:none}.h{font-size:30px}.k{font-size:20px}"
+           ".f{font-size:44px;letter-spacing:-1px}.l{font-size:22px;transform:translateY(6px)}"
+           ".g0{transform:translateY(-6px)}.g1{transform:translateY(4px)}.g2{transform:translateY(14px)}}")
     label = (f"Visualize, busiest 14 days{' (' + when + ')' if when else ''}: {fortnight['visitors']:,} unique visitors to the repo, "
              f"{fortnight['cloners']:,} unique people cloned it ({share} visitors). How people found Visualize: "
              + ", ".join(f"{n} {v:,}" for n, v in rows) + ".")
