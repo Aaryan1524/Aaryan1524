@@ -1,19 +1,12 @@
 #!/usr/bin/env python3
-"""Check Atelier HUD profile artifacts for regressions, oversized SVGs, or broken blocks."""
+"""Verify minimal profile SVGs, embedded WOFF2 fonts, oil portraits, and README markers."""
 
 from __future__ import annotations
 
-import re
-import sys
 from pathlib import Path
 
-import yaml
-
-import render_row
-
 ROOT = Path(__file__).resolve().parent.parent
-SVG_LIMIT = 220 * 1024
-ROW_LIMIT = 60 * 1024
+SVG_LIMIT = 180 * 1024
 
 
 def fail(message: str) -> None:
@@ -21,50 +14,30 @@ def fail(message: str) -> None:
 
 
 def main() -> int:
-    config = yaml.safe_load((ROOT / "projects.yml").read_text())
     readme = (ROOT / "README.md").read_text()
 
-    required_plates = [
-        ROOT / "assets" / "hero-atelier.svg",
-        ROOT / "assets" / "telemetry.svg",
-        ROOT / "assets" / "spotlight-visualize.svg",
-        ROOT / "assets" / "craft-curiosity.svg",
-        ROOT / "assets" / "journey.svg",
-        ROOT / "assets" / "divider-building.svg",
-        ROOT / "assets" / "divider-work.svg",
-        *(ROOT / "assets" / f"flagship-{f['key']}.svg" for f in config["flagships"]),
-    ]
-    for path in required_plates:
+    for name in ("hero-text.svg", "dynamics.svg", "systems.svg", "exploring.svg"):
+        path = ROOT / "assets" / name
         if not path.exists():
-            fail(f"missing SVG plate: {path.relative_to(ROOT)}")
+            fail(f"missing SVG: assets/{name}")
         if path.stat().st_size >= SVG_LIMIT:
-            fail(f"oversized SVG ({path.stat().st_size // 1024} KB): {path.relative_to(ROOT)}")
-        text = path.read_text()
-        if "data:font/woff2;base64," not in text:
-            fail(f"embedded WOFF2 font missing in {path.relative_to(ROOT)}")
+            fail(f"oversized SVG ({path.stat().st_size // 1024} KB): assets/{name}")
+        if "data:font/woff2;base64," not in path.read_text():
+            fail(f"missing embedded WOFF2 font in assets/{name}")
 
-    for marker in ("HERO", "TELEMETRY", "SPOTLIGHT", "FLAGSHIPS", "CRAFT", "REPOS", "MATRIX", "FOOTER"):
+    for name in ("ironman-oil-dark.webp", "ironman-oil-light.webp"):
+        path = ROOT / "assets" / name
+        if not path.exists():
+            fail(f"missing oil portrait: assets/{name}")
+
+    for marker in ("HERO", "DYNAMICS", "SYSTEMS", "EXPLORING", "REPOS", "MATRIX", "FOOTER"):
         if f"<!-- {marker}:START -->" not in readme or f"<!-- {marker}:END -->" not in readme:
             fail(f"README missing marker block: {marker}")
 
     if "<details>" not in readme:
-        fail("README missing collapsed code-evidence <details> section")
+        fail("README missing collapsed evidence <details> section")
 
-    repos_markup = re.search(r"<!-- REPOS:START -->(.*?)<!-- REPOS:END -->", readme, re.S)
-    if not repos_markup:
-        fail("REPOS block missing")
-    for group in config["groups"]:
-        for repo in group["repos"]:
-            slug = render_row.slug(repo["title"])
-            row = ROOT / "assets" / "rows" / f"{slug}.svg"
-            if not row.exists():
-                fail(f"missing catalog row SVG: {row.relative_to(ROOT)}")
-            if row.stat().st_size >= ROW_LIMIT:
-                fail(f"oversized catalog row: {row.relative_to(ROOT)}")
-            if f"assets/rows/{slug}.svg" not in repos_markup.group(1):
-                fail(f"catalog row not linked in README: {slug}")
-
-    print("Atelier HUD profile artifact checks passed.")
+    print("Profile artifact checks passed.")
     return 0
 
 

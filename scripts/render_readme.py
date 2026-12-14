@@ -1,7 +1,7 @@
-"""Turn scan results and Atelier HUD plates into the marker blocks of README.md.
+"""Render minimal, unboxed GitHub README marker blocks.
 
-Only the regions between markers are rewritten, so anything hand-written
-outside them survives a nightly rebuild.
+Uses transparent adaptive SVGs for editorial visuals and native GitHub Markdown
+for the clickable open-source index and source-verified stack evidence table.
 """
 
 from __future__ import annotations
@@ -11,121 +11,105 @@ import urllib.parse
 from datetime import datetime, timezone
 from html import escape
 
-import render_row
 from scan import LAYERS
 
-MARKERS = [
-    "HERO",
-    "TELEMETRY",
-    "SPOTLIGHT",
-    "FLAGSHIPS",
-    "CRAFT",
-    "REPOS",
-    "MATRIX",
-    "FOOTER",
-]
+MARKERS = ["HERO", "DYNAMICS", "SYSTEMS", "EXPLORING", "REPOS", "MATRIX", "FOOTER"]
+
+
+def relative(when: datetime | None, now: datetime) -> str:
+    if not when:
+        return "—"
+    days = (now - when).days
+    if days <= 0:
+        return "today"
+    if days == 1:
+        return "1d ago"
+    if days < 30:
+        return f"{days}d ago"
+    months = days // 30
+    return f"{months}mo ago"
 
 
 def hero_block(hero_alt: str) -> str:
+    """Transparent stepped Ballet typography alongside the Alla Prima oil-painted Iron Man."""
     return (
         '<p align="center">\n'
-        f'  <a href="https://aaryangajula.com"><img src="assets/hero-atelier.svg" width="100%" alt="{hero_alt}"></a>\n'
+        f'  <a href="https://aaryangajula.com">'
+        f'<img src="assets/hero-text.svg" width="56%" alt="{hero_alt}"></a>'
+        '&nbsp;\n'
+        '  <a href="https://aaryangajula.com">\n'
+        '    <picture>\n'
+        '      <source media="(prefers-color-scheme: dark)" srcset="assets/ironman-oil-dark.webp">\n'
+        '      <source media="(prefers-color-scheme: light)" srcset="assets/ironman-oil-light.webp">\n'
+        '      <img src="assets/ironman-oil-dark.webp" width="40%" alt="Alla Prima impasto oil painting of Iron Man with subtle magnetic dipole field lines">\n'
+        '    </picture>\n'
+        '  </a>\n'
         '</p>'
     )
 
 
-def telemetry_block(telemetry_alt: str, owner: str) -> str:
-    # Live-incrementing profile view counter styled in exact Atelier HUD obsidian + gold
+def dynamics_block(dyn_alt: str, owner: str) -> str:
     views_badge = (
         f"https://komarev.com/ghpvc/?username={owner}"
-        "&label=PROFILE+VIEWS&color=d9a05b&labelColor=0c0c0f&style=flat-square"
+        "&label=VIEWS&color=eab963&labelColor=0d1117&style=flat-square"
     )
     return (
         '<p align="center">\n'
-        f'  <img src="assets/telemetry.svg" width="100%" alt="{telemetry_alt}">\n'
+        f'  <img src="assets/dynamics.svg" width="100%" alt="{dyn_alt}">\n'
         '</p>\n\n'
         '<p align="center">\n'
-        f'  <img src="{views_badge}" alt="Live GitHub profile views">&nbsp;&nbsp;'
+        f'  <img src="{views_badge}" alt="Live GitHub profile views">&nbsp;&nbsp;·&nbsp;&nbsp;'
         '<a href="https://aaryangajula.com"><strong>aaryangajula.com ↗</strong></a>'
         '&nbsp;&nbsp;·&nbsp;&nbsp;'
         '<a href="https://github.com/Aaryan1524/Visualize"><strong>Visualize ↗</strong></a>'
         '&nbsp;&nbsp;·&nbsp;&nbsp;'
-        '<a href="https://www.tevarta.com"><strong>Te Vārtā ↗</strong></a>\n'
+        '<a href="https://www.tevarta.com"><strong>Te Vārtā ↗</strong></a>'
+        '&nbsp;&nbsp;·&nbsp;&nbsp;'
+        '<a href="https://arxiv.org/abs/2608.15273"><strong>arXiv:2608.15273 ↗</strong></a>\n'
         '</p>'
     )
 
 
-def spotlight_block(vis_alt: str) -> str:
+def systems_block(sys_alt: str) -> str:
     return (
         '<p align="center">\n'
         f'  <a href="https://github.com/Aaryan1524/Visualize">'
-        f'<img src="assets/spotlight-visualize.svg" width="100%" alt="{vis_alt}"></a>\n'
+        f'<img src="assets/systems.svg" width="100%" alt="{sys_alt}"></a>\n'
         '</p>'
     )
 
 
-def flagships_block(cards: list[dict]) -> str:
-    """Ballet divider + 2x2 paired Atelier HUD flagship plates."""
-    out = [
-        '<p align="center">',
-        '  <img src="assets/divider-building.svg" width="100%" alt="03B — Currently Building &amp; Research">',
-        '</p>',
-        '',
-        '<p align="center">',
-    ]
-    for idx, card in enumerate(cards):
-        facts = ", ".join(f"{label} {value}" for label, value in (card.get("facts") or []))
-        alt = escape(f'{card["title"]}: {card["dek"]} {facts}.', quote=True)
-        image = f'<img src="assets/flagship-{card["key"]}.svg" width="49%" alt="{alt}">'
-        href = card.get("url") or card.get("poster")
-        linked = f'<a href="{href}">{image}</a>' if href else image
-        # Subtle spacing between paired cards
-        suffix = "<br>" if idx % 2 == 1 and idx < len(cards) - 1 else ""
-        out.append(f"  {linked}{suffix}")
-    out.append("</p>")
-    return "\n".join(out)
-
-
-def craft_block(craft_alt: str, journey_alt: str) -> str:
+def exploring_block(exp_alt: str) -> str:
     return (
         '<p align="center">\n'
-        f'  <img src="assets/craft-curiosity.svg" width="100%" alt="{craft_alt}">\n'
-        '</p>\n\n'
-        '<p align="center">\n'
-        f'  <img src="assets/journey.svg" width="100%" alt="{journey_alt}">\n'
+        f'  <img src="assets/exploring.svg" width="100%" alt="{exp_alt}">\n'
         '</p>'
     )
 
 
 def repos_block(groups: list[dict], scanned: dict, now: datetime) -> str:
-    """Ballet divider + grouped Atelier HUD repository catalog rows."""
-    sections = [
-        '<p align="center">\n'
-        '  <img src="assets/divider-work.svg" width="100%" alt="06 — Open-Source Index">\n'
-        '</p>'
+    """Clean, scannable native Markdown repository index."""
+    lines = [
+        "### Open-source index",
+        "",
+        "| Repository | What it does | Stack | Activity |",
+        "|---|---|---|---|",
     ]
     for group in groups:
-        rows = []
         for entry in group["repos"]:
             meta = scanned.get(entry["repo"])
             if not meta or meta.get("missing"):
                 continue
-            slug = render_row.slug(entry["title"])
-            alt = render_row.alt_text(entry["title"], entry.get("line") or "", meta)
-            if meta.get("private"):
-                tag = (
-                    f'<img src="assets/rows/{slug}.svg" width="100%" '
-                    f'alt="{escape(alt, quote=True)}">'
-                )
-            else:
-                tag = (
-                    f'<a href="{meta["html_url"]}"><img src="assets/rows/{slug}.svg" '
-                    f'width="100%" alt="{escape(alt, quote=True)}"></a>'
-                )
-            rows.append(tag)
-        if rows:
-            sections.append(f"#### {group['name']}\n\n" + "\n".join(rows))
-    return "\n\n".join(sections)
+            title = entry["title"]
+            name = title if meta.get("private") else f"[**{title}**]({meta['html_url']})"
+            stars = int(meta.get("stars") or 0)
+            if stars >= 2:
+                name += f" &nbsp;`★ {stars:,}`"
+            desc = entry.get("line") or meta.get("description") or "—"
+            lang = meta.get("language") or "—"
+            act = relative(meta.get("pushed_at"), now)
+            lines.append(f"| {name} | {desc} | `{lang}` | {act} |")
+    return "\n".join(lines)
 
 
 def _cell(detected: dict | None, meta: dict, declared: bool) -> str:
@@ -179,16 +163,14 @@ def footer_block(stack_line: str, links: dict) -> str:
     if links.get("email"):
         parts.append(f"[{links['email']}](mailto:{links['email']})")
     return (
-        f"### Set in\n\n{stack}\n\n"
-        f"### Correspondence\n\n" + " · ".join(parts) + "\n\n"
-        "### Colophon\n\n"
-        "*Atelier HUD plates set in Ballet, IBM Plex Serif & JetBrains Mono — "
-        "subsetted to WOFF2 and rebuilt nightly by GitHub Actions.*"
+        f"<p><sub><strong>Stack:</strong> {stack}</sub></p>\n\n"
+        f"<p>" + " · ".join(parts) + "</p>\n\n"
+        "<p><sub><em>Hero painted via structure-tensor impasto over <code>ironman.glb</code> + dipole field <code>r = L sin²θ</code>. "
+        "Typography set in Ballet, IBM Plex Serif &amp; JetBrains Mono; telemetry rebuilt nightly by GitHub Actions.</em></sub></p>"
     )
 
 
 def splice(readme: str, name: str, body: str) -> str:
-    """Replace one marker block, leaving everything around it untouched."""
     pattern = re.compile(rf"(<!-- {name}:START -->)(.*?)(<!-- {name}:END -->)", re.S)
     if not pattern.search(readme):
         raise SystemExit(f"README.md is missing the {name} markers.")

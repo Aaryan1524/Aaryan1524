@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Rebuild Aaryan1524's Atelier HUD GitHub profile from projects.yml and live data.
+"""Rebuild Aaryan1524's minimal GitHub profile from projects.yml and live GitHub data.
 
-  python scripts/build.py             full live build (GitHub API + SVG plates + README)
-  python scripts/build.py --offline   rebuild SVG plates & README from data/analytics.json
+  python scripts/build.py             full live build (GitHub API + SVGs + README)
+  python scripts/build.py --offline   rebuild SVGs & README from data/analytics.json
   python scripts/build.py --check     fail if a rebuild would change anything
 """
 
@@ -18,14 +18,10 @@ import yaml
 
 import analytics
 import render_craft
-import render_divider
-import render_flagship
+import render_dynamics
 import render_hero
-import render_journey
 import render_readme
-import render_row
-import render_telemetry
-import render_visualize
+import render_systems
 import scan
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -38,8 +34,7 @@ def load(name: str) -> dict:
         return yaml.safe_load(handle)
 
 
-def version_string(entries: list[dict], scanned: dict, ledger: dict,
-                   now: datetime) -> str:
+def version_string(entries: list[dict], scanned: dict, ledger: dict, now: datetime) -> str:
     major = now.year - BORN
     recent = now - timedelta(days=30)
     minor = sum(
@@ -53,14 +48,12 @@ def version_string(entries: list[dict], scanned: dict, ledger: dict,
     return f"v{major}.{minor}.{patch}"
 
 
-def scan_report(entries: list[dict], scanned: dict, conflicts: list[str],
-                now: datetime) -> str:
-    """Hygiene notes for Aaryan. Never rendered on the page."""
+def scan_report(entries: list[dict], scanned: dict, conflicts: list[str], now: datetime) -> str:
     lines = [
         "# Scan report",
         "",
         f"Generated {now.strftime('%Y-%m-%d')} by `scripts/build.py`.",
-        "This file is for me, not for visitors. Nothing here is published.",
+        "Internal hygiene notes. Nothing here is published.",
         "",
         "## Listed repos needing attention",
         "",
@@ -70,18 +63,16 @@ def scan_report(entries: list[dict], scanned: dict, conflicts: list[str],
         meta = scanned.get(entry["repo"])
         notes = []
         if not meta or meta.get("missing"):
-            notes.append("not found through the API (renamed, deleted, or token cannot see it)")
+            notes.append("not found via API")
         else:
             if meta.get("has_readme") is False:
                 notes.append("no README")
             if not meta.get("description"):
-                notes.append("no repo description")
+                notes.append("no description")
             if not meta.get("topics"):
                 notes.append("no topics")
             if meta.get("archived"):
-                notes.append("archived on GitHub")
-            if not entry.get("line"):
-                notes.append("no blurb in projects.yml")
+                notes.append("archived")
         if notes:
             flagged += 1
             lines.append(f"- **{entry['repo']}** — " + "; ".join(notes))
@@ -125,18 +116,16 @@ def main() -> int:
     now = render_readme.now_utc()
 
     owner = config["owner"]
-    settings = config.get("settings", {})
-    declared_mode = settings.get("table_mode") == "declared"
+    declared_mode = config.get("settings", {}).get("table_mode") == "declared"
 
     ledger = analytics.collect(
         owner, now, traffic_repos=config.get("traffic_repos") or [], offline=offline
     )
 
     entries = [e for group in config["groups"] for e in group["repos"]]
-    all_flags = config.get("flagships", [])
-    flag_entries = [
-        {"repo": f["repo"], "title": f["title"], "line": "", "in_matrix": True}
-        for f in all_flags if f.get("repo")
+    sys_entries = [
+        {"repo": s["repo"], "title": s["title"], "line": "", "in_matrix": True}
+        for s in (config.get("systems") or []) if s.get("repo")
     ]
 
     scanned: dict[str, dict] = {}
@@ -147,7 +136,7 @@ def main() -> int:
         for k, v in raw_cache.items():
             scanned[k] = _deserialize_meta(v)
     else:
-        for entry in flag_entries + entries:
+        for entry in sys_entries + entries:
             if entry["repo"] in scanned:
                 continue
             meta = scan.scan_repo(entry, rules, want_matrix=True)
@@ -169,7 +158,6 @@ def main() -> int:
     version = version_string(entries, scanned, ledger, now)
     changed: list[str] = []
 
-    # Persist analytics ledger & repo cache
     if not offline:
         write(analytics.LEDGER_PATH, analytics.save_ledger(ledger), changed)
         cache_dump = json.dumps(
@@ -178,63 +166,30 @@ def main() -> int:
         ) + "\n"
         write(REPO_CACHE_PATH, cache_dump, changed)
 
-    # Render Atelier HUD Plates
+    # Render clean, unboxed transparent SVGs
     hero_svg = render_hero.render(ledger, version)
-    telemetry_svg = render_telemetry.render(ledger)
-    visualize_svg = render_visualize.render(ledger)
-    craft_svg = render_craft.render(config.get("craft") or {})
-    journey_svg = render_journey.render(config.get("journey") or [])
-    div_building = render_divider.render(
-        "building", "03B // ACTIVE BUILDS", "Currently Building", "PRODUCTS · RESEARCH · WINS"
-    )
-    div_work = render_divider.render(
-        "work", "06 // VERIFIED SHIP LOG", "Open-Source Index", "LIVE FROM GITHUB API"
-    )
+    dynamics_svg = render_dynamics.render(ledger)
+    systems_svg = render_systems.render(config.get("systems") or [], ledger)
+    exploring_svg = render_craft.render(config.get("exploring") or [], config.get("journey") or [])
 
-    write(ROOT / "assets" / "hero-atelier.svg", hero_svg, changed)
-    write(ROOT / "assets" / "telemetry.svg", telemetry_svg, changed)
-    write(ROOT / "assets" / "spotlight-visualize.svg", visualize_svg, changed)
-    write(ROOT / "assets" / "craft-curiosity.svg", craft_svg, changed)
-    write(ROOT / "assets" / "journey.svg", journey_svg, changed)
-    write(ROOT / "assets" / "divider-building.svg", div_building, changed)
-    write(ROOT / "assets" / "divider-work.svg", div_work, changed)
+    write(ROOT / "assets" / "hero-text.svg", hero_svg, changed)
+    write(ROOT / "assets" / "dynamics.svg", dynamics_svg, changed)
+    write(ROOT / "assets" / "systems.svg", systems_svg, changed)
+    write(ROOT / "assets" / "exploring.svg", exploring_svg, changed)
 
-    for number, flag in enumerate(all_flags, start=1):
-        write(
-            ROOT / "assets" / f"flagship-{flag['key']}.svg",
-            render_flagship.render(flag, number),
-            changed,
-        )
-
-    # Build verified source-evidence matrix
-    seen_matrix: set[str] = set()
+    # Build source-verified stack matrix
+    seen: set[str] = set()
     matrix_rows: list[tuple[dict, dict]] = []
-    for entry in flag_entries + entries:
+    for entry in sys_entries + entries:
         repo = entry["repo"]
-        if repo in seen_matrix:
+        if repo in seen:
             continue
-        seen_matrix.add(repo)
+        seen.add(repo)
         meta = scanned.get(repo)
         if entry.get("in_matrix") and meta and not meta.get("missing"):
             if sum(bool((meta.get("detected") or {}).get(layer)) for layer in scan.LAYERS) >= 3:
                 matrix_rows.append((entry, meta))
     matrix_rows.sort(key=lambda row: row[1].get("pushed_at") or now, reverse=True)
-
-    # Render open-source catalog rows
-    for entry in entries:
-        meta = scanned.get(entry["repo"])
-        if not meta or meta.get("missing"):
-            continue
-        pushed = meta.get("pushed_at")
-        meta["age_days"] = (now - pushed).days if pushed else None
-        slug = render_row.slug(entry["title"])
-        row_svg = render_row.render(
-            entry["title"],
-            entry.get("line") or "",
-            meta,
-            set((entry.get("declared") or {}).keys()),
-        )
-        write(ROOT / "assets" / "rows" / f"{slug}.svg", row_svg, changed)
 
     # Splice README.md marker blocks
     readme = (ROOT / "README.md").read_text()
@@ -243,22 +198,17 @@ def main() -> int:
         render_readme.hero_block(html.escape(render_hero.alt_text(ledger), quote=True)),
     )
     readme = render_readme.splice(
-        readme, "TELEMETRY",
-        render_readme.telemetry_block(html.escape(render_telemetry.alt_text(ledger), quote=True), owner),
+        readme, "DYNAMICS",
+        render_readme.dynamics_block(html.escape(render_dynamics.alt_text(ledger), quote=True), owner),
     )
     readme = render_readme.splice(
-        readme, "SPOTLIGHT",
-        render_readme.spotlight_block(html.escape(render_visualize.alt_text(ledger), quote=True)),
+        readme, "SYSTEMS",
+        render_readme.systems_block(html.escape(render_systems.alt_text(config.get("systems") or []), quote=True)),
     )
     readme = render_readme.splice(
-        readme, "FLAGSHIPS",
-        render_readme.flagships_block(all_flags),
-    )
-    readme = render_readme.splice(
-        readme, "CRAFT",
-        render_readme.craft_block(
-            html.escape(render_craft.alt_text(config.get("craft") or {}), quote=True),
-            html.escape(render_journey.alt_text(config.get("journey") or []), quote=True),
+        readme, "EXPLORING",
+        render_readme.exploring_block(
+            html.escape(render_craft.alt_text(config.get("exploring") or [], config.get("journey") or []), quote=True)
         ),
     )
     readme = render_readme.splice(
@@ -281,10 +231,9 @@ def main() -> int:
         return 1
     print(
         f"{version} · hero {len(hero_svg.encode()) // 1024} KB · "
-        f"telemetry {len(telemetry_svg.encode()) // 1024} KB · "
-        f"visualize {len(visualize_svg.encode()) // 1024} KB · "
-        f"craft {len(craft_svg.encode()) // 1024} KB · "
-        f"journey {len(journey_svg.encode()) // 1024} KB · "
+        f"dynamics {len(dynamics_svg.encode()) // 1024} KB · "
+        f"systems {len(systems_svg.encode()) // 1024} KB · "
+        f"exploring {len(exploring_svg.encode()) // 1024} KB · "
         f"{len(matrix_rows)} matrix rows"
     )
     print("changed: " + (", ".join(changed) if changed else "nothing"))
