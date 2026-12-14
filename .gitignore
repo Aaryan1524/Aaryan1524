@@ -1,6 +1,8 @@
 # Working notes for the rebuild. Not for the public repo.
 github-profile-context.md
 
-# Python bytecode from local build runs.
+# Python bytecode & local tooling from build runs.
 __pycache__/
 *.pyc
+.venv/
+preview/

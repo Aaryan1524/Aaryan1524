@@ -1,191 +1,175 @@
-# Single source of truth for the profile page.
+# Single source of truth for Aaryan1524's Atelier HUD profile page.
 #
-# Only repos listed here appear in README.md. Forks, class starters and
-# experiments stay off the page unless they are added below.
-# Every `line:` is Aaryan's own wording. The build script never generates one.
+# Every wording below comes from Aaryan's own projects and aaryangajula.com.
+# Live numbers (stars, forks, contributions, traffic ledger) are populated
+# automatically by scripts/build.py and persisted nightly in data/analytics.json.
 
 owner: Aaryan1524
 
-# --- build behaviour -------------------------------------------------------
 settings:
-  # detected  -> cells come from the code scan, † marks manual overrides
-  # declared  -> cells come from `declared:` below, scan only cross-checks
   table_mode: detected
 
-# --- sphere labels ---------------------------------------------------------
-# Only things Aaryan will defend in an interview. Order is the order they
-# attach to points on the sphere.
-skills:
-  - Python
-  - FastAPI
-  - TypeScript
-  - React
-  - Next.js
-  - Neo4j
-  - PostgreSQL
-  - Docker
-  - Java
-  - C# / .NET
-  - spaCy
-  - Claude API
+# Repos tracked nightly in data/analytics.json so GitHub's 14-day traffic
+# window accumulates into permanent all-time views and clones totals.
+traffic_repos:
+  - Aaryan1524/Visualize
+  - Aaryan1524/UnslopAI
+  - Aaryan1524/FocusLedger
+  - Aaryan1524/ClaudeSentinel
+  - Aaryan1524/ReccursiveCommits
 
-# --- founder & research ---------------------------------------------------
-# Two editorial cards: Te Varta and the RemiVoice research paper (arXiv).
-founder_research:
+# --- active flagship builds (paired 2x2 beneath Visualize spotlight) -------
+flagships:
+  - key: rezt
+    tag: "founder & ceo · product"
+    badge: "LIVE BETA"
+    title: "REZT"
+    dek: "Know the instant your AI usage resets."
+    facts:
+      - [tracks, "Claude Code, Codex, Antigravity"]
+      - [alerts, "macOS app & Telegram bot"]
+      - [stack, "Python · SwiftUI · SQLite · QStash"]
+    repo: null
+    url: https://aaryangajula.com
+    link_label: "aaryangajula.com ↗"
+
   - key: te-varta
-    tag: "flagship · founder"
+    tag: "co-founder · engine"
+    badge: "◇ CORE"
     title: "Te Vārtā"
     dek: "News that finds you."
     facts:
       - [core, "Neo4j knowledge graph"]
       - [model, "LLM at the surface only"]
-      - [client, "iOS app"]
-    repo: Aaryan1524/TeVarta      # private; scanned for the evidence table
+      - [stack, "FastAPI · Postgres · Claude · iOS"]
+    repo: Aaryan1524/TeVarta
     url: https://www.tevarta.com
     link_label: "tevarta.com ↗"
+
+  - key: accountable-ai
+    tag: "1st · cal hacks 13.0 · msft"
+    badge: "◇ 9/9 CASES"
+    title: "AccountableAI"
+    dek: "Code decides; AI interprets."
+    facts:
+      - [engine, "Deterministic LangGraph core"]
+      - [audit, "Independent verifier · 8/8 caught"]
+      - [stack, "Python · TypeScript · Next.js"]
+    repo: null
+    url: https://aaryangajula.com
+    link_label: "aaryangajula.com ↗"
+
   - key: remivoice
-    tag: "research · FIU"
+    tag: "first-author paper · fiu"
+    badge: "ARXIV '26"
     title: "RemiVoice"
     dek: "Voice AI for dementia care."
     facts:
-      - [with, "Dr. Chen Chen"]
-      - [venue, "arXiv '26 · UIST"]
-      - [paper, "arXiv:2608.15273"]
-    repo: null                     # research paper, not public code
+      - [with, "Dr. Chen Chen · FIU"]
+      - [design, "Dual-agent recall & imagery"]
+      - [paper, "arXiv:2608.15273 · Aug 2026"]
+    repo: null
     url: https://arxiv.org/abs/2608.15273
     link_label: "arxiv.org ↗"
 
-# --- flagships -------------------------------------------------------------
-# Curated spotlight projects presented as editorial cards.
-flagships:
-  - key: claude-sentinel
-    tag: "flagship · tools"
-    title: "Claude Sentinel"
-    dek: "Instant Claude reset notifier."
-    facts:
-      - [core, "Background state watcher"]
-      - [daemon, "macOS launchd plist"]
-      - [stack, "Python · AsyncIO"]
-    repo: Aaryan1524/ClaudeSentinel
-    url: https://github.com/Aaryan1524/ClaudeSentinel
-    link_label: "github.com ↗"
-  - key: shadow
-    tag: "flagship · hackathon"
-    title: "Shadow"
-    dek: "Meta smart-glasses coach."
-    facts:
-      - [hardware, "Meta Ray-Ban glasses"]
-      - [engine, "Real-time CV & audio AI"]
-      - [venue, "Princeton Hacks winner"]
-    repo: Aaryan1524/Shadow-PrincetonHacks-Education-Track-
-    url: https://github.com/Aaryan1524/Shadow-PrincetonHacks-Education-Track-
-    link_label: "github.com ↗"
-  - key: recursive-commits
-    tag: "flagship · systems"
-    title: "Recursive Commits"
-    dek: "Offline-first Git scheduler."
-    facts:
-      - [engine, "Deterministic DAG core"]
-      - [storage, "Local Git ref cache"]
-      - [stack, "Rust · Git CLI"]
-    repo: Aaryan1524/ReccursiveCommits
-    url: https://github.com/Aaryan1524/ReccursiveCommits
-    link_label: "github.com ↗"
-  - key: agent-sentinel
-    tag: "flagship · agents"
-    title: "Agent Sentinel"
-    dek: "Usage reset notifier for CLIs."
-    facts:
-      - [agents, "Claude, Gemini, Grok"]
-      - [delivery, "Telegram & QStash"]
-      - [stack, "Python · SQLite store"]
-    repo: Aaryan1524/AgentSentinel
-    url: https://github.com/Aaryan1524/AgentSentinel
-    link_label: "github.com ↗"
-  - key: 305-gemma-efficiency
-    tag: "flagship · hackathon"
-    title: "305 Gemma Efficiency"
-    dek: "On-device Gemma work tracker."
-    facts:
-      - [model, "Gemma 3 12B on-device"]
-      - [vision, "Apple Vision local OCR"]
-      - [privacy, "100% offline · zero cloud"]
-    repo: Aaryan1524/305Gemma-efficiencyproj
-    url: https://github.com/Aaryan1524/305Gemma-efficiencyproj
-    link_label: "github.com ↗"
+# --- Plate 04: storytelling diptych (what I'm great at vs exploring) -------
+craft:
+  mastered:
+    - title: "Deterministic Cores, Generative Edges ◇"
+      body: "Predictable graphs, state machines, and rules decide truth; LLMs sit at the edge where they delight."
+      proof: "CoOrdio Health (220 tests) · AccountableAI · Te Vārtā"
+    - title: "Interface to Infrastructure"
+      body: "Shipping complete vertical slices from SwiftUI, React & 3D WebGL down to FastAPI, .NET, Rust CLIs & Neo4j."
+      proof: "51 repos · REZT · Visualize · Auburn RFID Labs"
+    - title: "Applied AI & Agent Tooling"
+      body: "Dual-agent memory architectures, visual-QA loops, voice pipelines, and local-first on-device inference."
+      proof: "RemiVoice (1st-author arXiv) · FocusLedger · ClaudeSentinel"
+  exploring:
+    - title: "Visual Explanation Engines"
+      body: "Teaching coding agents to synthesize interactive 3D CAD and 2D tactile mental models instead of walls of text."
+      proof: "Visualize (2,000+ ★) · UnslopAI"
+    - title: "Verifiable & Self-Improving Agents"
+      body: "Pre-registered blind tests of regret-guided tool-calling agents and adversarial self-verification."
+      proof: "EOAI · AccountableAI · FeedBack"
+    - title: "Local-First Ambient Intelligence"
+      body: "Zero-cloud macOS companions and on-device vision trackers that guarantee privacy by architecture."
+      proof: "REZT · FocusLedger (Gemma + Apple Vision)"
 
-# --- repo listing ----------------------------------------------------------
-# Order of groups here is the order on the page.
+# --- Plate 05: origin arc --------------------------------------------------
+journey:
+  - era: "ORIGIN"
+    place: "Mumbai, IN"
+    story: "Left DJ Sanghvi after year one and moved to the US to build inside the AI revolution."
+  - era: "NOV 2023"
+    place: "Auburn, AL"
+    story: "RFID Labs: built Python/Kafka pipelines for 50,000+ entries and a Neo4j dependency graph."
+  - era: "2025 – 2026"
+    place: "Miami, FL"
+    story: "FIU CS '27 · RemiVoice 1st-author arXiv paper · CoOrdio Health intern (220 tests)."
+  - era: "LATE 2026"
+    place: "Now"
+    story: "Visualize 2k+ ★ in 33d · 1st Cal Hacks 13.0 (MSFT) · Building REZT & Te Vārtā."
+
+# --- curated open-source index ---------------------------------------------
 groups:
-  - name: Tools and agents
+  - name: Agent skills & visual craft
     repos:
+      - repo: Aaryan1524/Visualize
+        title: Visualize
+        line: "turns a one-line prompt into a step-through interactive 3D/2D visual explanation with voice & QA"
+        in_matrix: true
+      - repo: Aaryan1524/UnslopAI
+        title: UnslopAI
+        line: "portable Agent Skill for visual-DNA extraction, Hero Style Tile checkpoints & 8-axis Design QA"
+        in_matrix: true
+      - repo: Aaryan1524/EOAI
+        title: EOAI
+        line: "pre-registered blind test of GUARD regret-guided self-improvement on a stateful tool-calling agent"
+        in_matrix: true
+
+  - name: Systems, tools & local-first AI
+    repos:
+      - repo: Aaryan1524/FocusLedger
+        title: FocusLedger
+        line: "local-only work-session tracker using on-device Gemma and Apple Vision OCR — zero cloud"
+        in_matrix: true
+      - repo: Aaryan1524/ReccursiveCommits
+        title: Recursive Commits
+        line: "offline-first Rust CLI for safely scheduling verified software changes across Git repositories"
+        in_matrix: true
       - repo: Aaryan1524/ClaudeSentinel
         title: Claude Sentinel
         line: "knows the instant your Claude usage window resets, even with the laptop closed"
         in_matrix: true
-      - repo: Aaryan1524/ReccursiveCommits
-        title: Recursive Commits
-        line: "an offline-first CLI for safely scheduling verified software changes across Git repositories"
-        in_matrix: true
       - repo: Aaryan1524/RepoParser
         title: RepoParser
-        line: "chat with any GitHub repo; RAG over an ingested codebase"
-        in_matrix: true
-      - repo: Aaryan1524/AgentSentinel
-        title: Agent Sentinel
-        line: "local-first usage window reset notifier across AI developer CLIs"
-        in_matrix: false
-
-  - name: Markets
-    repos:
-      - repo: Aaryan1524/AI-loan-Repayment-
-        title: AI Loan Repayment dashboard
-        line: "repayment scenario modeling"
-        in_matrix: true
-      - repo: Aaryan1524/Personal_trading
-        title: Personal trading
-        line: "scenario modeling over hype"
-        in_matrix: true
-      - repo: Aaryan1524/NSE_sentiment_analysis
-        title: NSE sentiment analysis
-        line: "market sentiment from NSE data"
+        line: "chat with any GitHub repo — RAG pipeline over an ingested codebase"
         in_matrix: true
 
-  - name: Hackathon
+  - name: Hackathons & markets
     repos:
       - repo: Aaryan1524/Shadow-PrincetonHacks-Education-Track-
         title: Shadow
-        line: "a Meta smart-glasses coach that watches a physical skill and gives live feedback"
+        line: "Meta Ray-Ban smart-glasses coach that watches a physical skill and gives live audio feedback"
         in_matrix: true
-      - repo: Aaryan1524/305Gemma-efficiencyproj
-        title: 305 Gemma efficiency
-        line: "local-only work tracker using on-device Gemma and vision OCR"
-        in_matrix: false
-
-# --- chat card -------------------------------------------------------------
-# Tags must be things Aaryan will defend. Three audiences, one 18s loop.
-card:
-  - audience: if you are hiring
-    question: Can you ship a feature end to end?
-    answer: Yes. Interface, API, data, deploy.
-    tags: [Python, FastAPI, React, PostgreSQL, "C# / .NET", Docker]
-  - audience: if you are investing
-    question: What are you building?
-    answer: Te Vārtā — news that finds you.
-    tags: [Te Vārtā, Knowledge graph, iOS app, tevarta.com]
-  - audience: if you build things
-    question: What is under the hood?
-    answer: A deterministic core, with the LLM at the edge.
-    tags: [Neo4j, RAG pipelines, spaCy, Claude API, Docker]
+      - repo: Aaryan1524/AI-loan-Repayment-
+        title: AI Loan Repayment
+        line: "interactive loan repayment scenario modeling dashboard"
+        in_matrix: true
+      - repo: Aaryan1524/Personal_trading
+        title: Personal Trading
+        line: "quantitative market scenario modeling over hype"
+        in_matrix: true
 
 # --- footer ----------------------------------------------------------------
 links:
+  portfolio: https://aaryangajula.com
   site: https://www.tevarta.com
   x: https://x.com/aaryangajulaa
   linkedin: https://www.linkedin.com/in/aaryangajula
   email: aaryangajula17@gmail.com
 
-# Plain-text stack line. Searchable and screen-readable, unlike the SVG.
 stack_line: >-
-  Python · FastAPI · TypeScript · React · Next.js · Java · C# / .NET ·
-  Neo4j · PostgreSQL · Supabase · pgvector · spaCy · Claude API · Docker · AWS
+  Python · TypeScript · Swift · Rust · C# / .NET · Java · FastAPI · ASP.NET Core ·
+  React · Next.js · Three.js · Neo4j · PostgreSQL · Supabase · Kafka · LangGraph ·
+  Claude API · Gemini API · Docker · AWS

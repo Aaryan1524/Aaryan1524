@@ -1,105 +1,91 @@
-"""assets/flagship-<key>.svg -- one card per flagship.
+"""assets/flagship-<key>.svg -- Atelier HUD paired editorial plates (414 x 252).
 
-Two of these sit side by side under the hero. Everything on a card comes from
-projects.yml: there is no scanned content here, because neither flagship is a
-public repo whose source could be read.
+Two cards sit side-by-side at 49% width directly beneath the Visualize spotlight,
+each framed with architectural corner brackets, IBM Plex Serif typography, and
+tabular JetBrains Mono telemetry facts.
 """
 
 from __future__ import annotations
 
 from xml.sax.saxutils import escape
 
-BG = "#1b1a18"
-CREAM = "#e9e3d6"
-SERIF_2 = "#a8a193"
-MUTED = "#8f887c"
-STROKE = "#3a3833"
+import atelier_theme as th
+import typecraft as tc
 
-SERIF = "Newsreader, Georgia, serif"
-MONO = "JetBrains Mono, ui-monospace, monospace"
-SANS = "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-
-W, H = 380, 260
+W, H = th.W_HALF, 252
 MAX_FACTS = 3
-MAX_FACT_CHARS = 28
-FACT_Y = (170, 193, 216)
-BUDGET = 150 * 1024
+FACT_Y = (158, 181, 204)
 
 
 def render(flag: dict, number: int) -> str:
+    tag = str(flag.get("tag") or "flagship").upper()
+    num_str = f"{number:02d}"
+    title = str(flag["title"])
+    dek = str(flag.get("dek") or "")
     facts = (flag.get("facts") or [])[:MAX_FACTS]
-    for label, value in facts:
-        if len(str(value)) > MAX_FACT_CHARS:
-            raise SystemExit(
-                f"flagship {flag['key']}: fact {label!r} is "
-                f"{len(str(value))} characters, over the {MAX_FACT_CHARS} "
-                f"the card can hold: {value!r}")
-
-    # A flagship with nowhere to point says so rather than showing a dead link.
+    link_label = str(flag.get("link_label") or "explore ↗").upper()
     has_link = bool(flag.get("url") or flag.get("poster"))
-    link_label = flag["link_label"] if has_link else "poster in progress"
-    link_fill = CREAM if has_link else MUTED
+    badge = str(flag.get("badge") or "")
 
-    title_size = 38
-    if len(flag["title"]) > 18:
-        title_size = 26
-    elif len(flag["title"]) > 14:
-        title_size = 31
+    title_size = 28
+    if tc.measure_text("serif-medium", title, title_size) > 350:
+        title_size = 24
 
-    parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" '
-        f'width="{W}" height="{H}" role="img">',
-        '<defs><style>'
-        '.plate-bg { fill: #1b1a18; }'
-        '.meta-text { fill: #8f887c; font-family: JetBrains Mono, ui-monospace, monospace; font-size: 11px; }'
-        f'.title-text {{ fill: #e9e3d6; font-family: Newsreader, Georgia, serif; font-size: {title_size}px; }}'
-        '.dek-text { fill: #a8a193; font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 17px; }'
-        '.rule-line { stroke: #3a3833; }'
-        '.fact-label { fill: #8f887c; font-family: JetBrains Mono, ui-monospace, monospace; font-size: 11px; }'
-        '.fact-value { fill: #e9e3d6; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; font-size: 13px; }'
-        '.link-active { fill: #e9e3d6; font-family: JetBrains Mono, ui-monospace, monospace; font-size: 12px; }'
-        '.link-dim { fill: #8f887c; font-family: JetBrains Mono, ui-monospace, monospace; font-size: 12px; }'
-        '@media (prefers-color-scheme: light) {'
-        '.plate-bg { fill: #ede9e0; }'
-        '.meta-text { fill: #6b655c; }'
-        '.title-text { fill: #1a1a18; }'
-        '.dek-text { fill: #5a564e; }'
-        '.rule-line { stroke: #dcd6cb; }'
-        '.fact-label { fill: #6b655c; }'
-        '.fact-value { fill: #1a1a18; }'
-        '.link-active { fill: #1a1a18; }'
-        '.link-dim { fill: #6b655c; }'
-        '}'
-        '</style></defs>',
-        f'<rect width="{W}" height="{H}" rx="14" class="plate-bg"/>',
-        f'<text x="24" y="34" class="meta-text">{escape(flag["tag"])}</text>',
-        f'<text x="356" y="34" text-anchor="end" class="meta-text">{number:02d}</text>',
-        f'<text x="24" y="92" class="title-text">{escape(flag["title"])}</text>',
-        f'<text x="24" y="120" class="dek-text">{escape(flag["dek"])}</text>',
-        f'<line x1="24" y1="142" x2="356" y2="142" class="rule-line"/>',
-    ]
-    for (label, value), y in zip(facts, FACT_Y):
-        parts.append(
-            f'<text x="24" y="{y}" class="fact-label">{escape(str(label))}</text>'
-            f'<text x="92" y="{y}" class="fact-value">{escape(str(value))}</text>'
-        )
-    link_class = "link-active" if has_link else "link-dim"
-    parts.append(
-        f'<text x="356" y="240" text-anchor="end" class="{link_class}">{escape(link_label)}</text>'
+    dek_lines = tc.wrap_text("serif-italic", dek, 13.5, max_width=362, max_lines=2)
+
+    font_usage = {
+        "serif": [str(v) for _, v in facts],
+        "serif-medium": [title],
+        "serif-italic": dek_lines,
+        "mono": [tag, num_str, badge, link_label, *(str(k).upper() for k, _ in facts)],
+    }
+    font_css = tc.font_face_css(font_usage)
+
+    extra_css = (
+        f".f-tag {{ font-family: {th.FONT_MONO}; font-size: 8.5px; letter-spacing: 1.4px; fill: {th.GOLD}; }}"
+        f".f-num {{ font-family: {th.FONT_MONO}; font-size: 9px; letter-spacing: 1.2px; fill: {th.INK_3}; }}"
+        f".f-title {{ font-family: {th.FONT_SERIF}; font-weight: 500; font-size: {title_size}px; fill: {th.INK}; }}"
+        f".f-dek {{ font-family: {th.FONT_SERIF}; font-style: italic; font-size: 13.5px; fill: {th.INK_2}; }}"
+        f".f-k {{ font-family: {th.FONT_MONO}; font-size: 8.5px; letter-spacing: 1.1px; fill: {th.INK_3}; }}"
+        f".f-v {{ font-family: {th.FONT_SERIF}; font-size: 12px; fill: {th.INK}; }}"
+        f".f-link {{ font-family: {th.FONT_MONO}; font-size: 9px; letter-spacing: 1.3px; fill: {th.GOLD_BRIGHT if has_link else th.INK_3}; }}"
     )
-    parts.append('</svg>')
-    svg = "\n".join(parts) + "\n"
-    if len(svg.encode()) > BUDGET:
-        raise SystemExit(f"flagship-{flag['key']}.svg is over 150 KB.")
-    return svg
+
+    parts = th.plate_shell(
+        W, H, left_rail="", right_rail="", font_css=font_css, extra_css=extra_css,
+        grid=True, pad=24,
+    )
+
+    # Top metadata rail
+    parts.append(f'<text x="24" y="34" class="f-tag">{escape(tag)}</text>')
+    parts.append(f'<text x="{W - 24}" y="34" text-anchor="end" class="f-num">{num_str}</text>')
+    parts.append(f'<line x1="24" y1="45" x2="{W - 24}" y2="45" stroke="{th.RULE}" stroke-width="0.9"/>')
+
+    # Title + optional ◇ philosophy marker
+    parts.append(f'<text x="24" y="84" class="f-title">{escape(title)}</text>')
+    if badge:
+        parts.append(
+            f'<text x="{W - 24}" y="82" text-anchor="end" class="f-tag" fill="{th.ARC}">{escape(badge)}</text>'
+        )
+
+    for li, line in enumerate(dek_lines):
+        parts.append(f'<text x="24" y="{107 + li * 17}" class="f-dek">{escape(line)}</text>')
+
+    parts.append(f'<line x1="24" y1="136" x2="{W - 24}" y2="136" stroke="{th.RULE_MID}" stroke-width="0.9"/>')
+
+    for (k, v), y in zip(facts, FACT_Y):
+        parts.append(
+            f'<text x="24" y="{y}" class="f-k">{escape(str(k).upper())}</text>'
+            f'<text x="108" y="{y}" class="f-v">{escape(str(v))}</text>'
+        )
+
+    parts.append(
+        f'<text x="{W - 24}" y="232" text-anchor="end" class="f-link">{escape(link_label)}</text>'
+    )
+    parts.append("</svg>\n")
+    return th.check_budget(f"flagship-{flag['key']}.svg", "\n".join(parts))
 
 
 def alt_text(flag: dict) -> str:
-    facts = ", ".join(f"{label} {value}"
-                      for label, value in (flag.get("facts") or []))
+    facts = ", ".join(f"{k} {v}" for k, v in (flag.get("facts") or []))
     return f'{flag["title"]}: {flag["dek"]} {facts}.'
-
-
-def href(flag: dict) -> str | None:
-    """Where the card links, or None when it should not be wrapped at all."""
-    return flag.get("url") or flag.get("poster") or None
