@@ -11,7 +11,9 @@ from datetime import datetime, timezone
 from html import escape
 
 ART = "assets/art"
-SECTION_ORDER = ["pancaratna", "abhyasa", "tapas", "jijnasa"]
+SECTION_ORDER = ["pancaratna", "abhyasa", "jijnasa", "saksi"]
+# Only links that lead to the project itself; technologies stay plain text.
+PROJECT_LINKS = {"live ↗", "site ↗", "repository"}
 DABS = {"Python": "python", "JavaScript": "javascript", "Rust": "rust", "TypeScript": "typescript"}
 
 
@@ -80,7 +82,9 @@ def _card(card: dict, side: str, featured: bool = False) -> str:
     img = f'<img src="{ART}/{card["plate"]}" align="{side}" {size} alt="{alt}">'
     if card.get("plate_url"):
         img = f'<a href="{escape(card["plate_url"], quote=True)}">{img}</a>'
-    links = " · ".join(_a(label, url) for label, url in card.get("stack") or [])
+    # Technologies stay plain text; a card whose line lists projects (link_stack) keeps them linked.
+    links = " · ".join(_a(label, url) if (card.get("link_stack") or label in PROJECT_LINKS) else escape(label)
+                       for label, url in card.get("stack") or [])
     credit = f'<i>{escape(card["credit"])}</i>' + (f" — {links}" if links else "")
     return (
         f"{img}\n\n"
@@ -103,33 +107,36 @@ def pancaratna(cfg: dict) -> str:
     return "\n\n".join(out)
 
 
+def _repo_line(entry: dict, meta: dict, now: datetime) -> str:
+    lang = meta.get("language") or ""
+    dab = DABS.get(lang, "other")
+    stars = int(meta.get("stars") or 0)
+    bits = [f"★ {stars:,}" if stars >= 2 else "", lang, relative(meta.get("pushed_at"), now)]  # a lone star is usually my own
+    meta_line = " · ".join(b for b in bits if b)
+    name = escape(entry["title"]) if meta.get("private") else _a(entry["title"], meta["html_url"])
+    desc = escape(entry.get("line") or meta.get("description") or "")
+    return (f'<p><img src="{ART}/dab-{dab}.webp" height="12" alt="{escape(lang or "code")}">&nbsp; '
+            f'<b>{name}</b> &nbsp;<sub>{meta_line}</sub><br><sub>{desc}</sub></p>')
+
+
 def abhyasa(cfg: dict, scanned: dict, now: datetime) -> str:
-    rows = []
-    for group in cfg["groups"]:
-        for entry in group["repos"]:
-            meta = scanned.get(entry["repo"])
-            if not meta or meta.get("missing"):
-                continue
-            rows.append((entry, meta))
-    rows.sort(key=lambda r: r[1].get("pushed_at") or now, reverse=True)
     out = [title(cfg, "abhyasa")]
-    for entry, meta in rows:
-        lang = meta.get("language") or ""
-        dab = DABS.get(lang, "other")
-        stars = int(meta.get("stars") or 0)
-        bits = [f"★ {stars:,}" if stars >= 2 else "", lang, relative(meta.get("pushed_at"), now)]  # a lone star is usually my own
-        meta_line = " · ".join(b for b in bits if b)
-        name = escape(entry["title"]) if meta.get("private") else _a(entry["title"], meta["html_url"])
-        desc = escape(entry.get("line") or meta.get("description") or "")
-        out.append(
-            f'<p><img src="{ART}/dab-{dab}.webp" height="12" alt="{escape(lang or "code")}">&nbsp; '
-            f'<b>{name}</b> &nbsp;<sub>{meta_line}</sub><br><sub>{desc}</sub></p>'
-        )
+    for group in cfg["groups"]:
+        rows = [(e, scanned[e["repo"]]) for e in group["repos"]
+                if scanned.get(e["repo"]) and not scanned[e["repo"]].get("missing")]
+        rows.sort(key=lambda r: r[1].get("pushed_at") or now, reverse=True)
+        lines = "\n\n".join(_repo_line(e, m, now) for e, m in rows)
+        if group.get("collapsed"):
+            out.append(f"<details>\n<summary><sub>{escape(group['name'])} ({len(rows)})</sub></summary>\n\n{lines}\n\n</details>")
+        else:
+            out.append(lines)
     return "\n\n".join(out)
 
 
-def tapas(cfg: dict, alt: str) -> str:
-    return title(cfg, "tapas") + f'\n\n<p align="center"><img src="assets/tapas.svg" width="100%" alt="{escape(alt, quote=True)}"></p>'
+def saksi(cfg: dict, alt: str) -> str:
+    repo = cfg["saksi"]["repo"]
+    return (title(cfg, "saksi") + f'\n\n<p><a href="https://github.com/{repo}">'
+            f'<img src="assets/saksi.svg" width="100%" alt="{escape(alt, quote=True)}"></a></p>')
 
 
 def jijnasa(cfg: dict) -> str:
@@ -151,14 +158,14 @@ def footer(cfg: dict) -> str:
     )
 
 
-def readme(cfg: dict, scanned: dict, now: datetime, stat_alts: dict[str, str], tapas_alt: str) -> str:
+def readme(cfg: dict, scanned: dict, now: datetime, stat_alts: dict[str, str], saksi_alt: str) -> str:
     blocks = [
         _block("HERO", hero(cfg)),
         _block("STATS", stats(cfg, stat_alts)),
         _block("PANCARATNA", pancaratna(cfg)),
         _block("ABHYASA", abhyasa(cfg, scanned, now)),
-        _block("TAPAS", tapas(cfg, tapas_alt)),
         _block("JIJNASA", jijnasa(cfg)),
+        _block("SAKSI", saksi(cfg, saksi_alt)),
         _block("FOOTER", footer(cfg)),
     ]
     return "\n\n".join(blocks) + "\n"

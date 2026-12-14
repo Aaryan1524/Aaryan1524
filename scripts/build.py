@@ -5,9 +5,9 @@
   python scripts/build.py --offline   rebuild from data/analytics.json and data/repos_cache.json
   python scripts/build.py --check     fail if a rebuild would change anything
 
-The fixed paintings live in assets/art/. Three paintings are repainted from data
-on every build (Visualize's star curve, the contribution dabs, the Tapas strata)
-and embedded straight into their SVGs.
+The fixed paintings live in assets/art/. Two paintings are repainted from data
+on every build (Visualize's star curve and the Sākṣī referrer strokes) and are
+embedded straight into their SVGs.
 """
 
 from __future__ import annotations
@@ -91,9 +91,14 @@ def write(path: Path, text: str, changed: list[str]) -> None:
         changed.append(str(path.relative_to(ROOT)))
 
 
-def art(name: str) -> tuple[bytes, tuple[int, int]]:
+def art(name: str, height: int | None = None) -> tuple[bytes, tuple[int, int]]:
+    """A fixed painting, optionally downscaled so the SVG embeds ~3x its display size, no more."""
     data = (ART / name).read_bytes()
-    return data, Image.open(io.BytesIO(data)).size
+    img = Image.open(io.BytesIO(data))
+    if height and img.height > height:
+        img = img.convert("RGBA").resize((round(img.width * height / img.height), height), Image.Resampling.LANCZOS)
+        return paint_data.webp(img, 88), img.size
+    return data, img.size
 
 
 def encoded(img: Image.Image, width: int | None = None, quality: int = 86) -> tuple[bytes, tuple[int, int]]:
@@ -113,16 +118,19 @@ def main() -> int:
     ledger = analytics.collect(owner, now, traffic_repos=cfg.get("traffic_repos") or [], offline=offline)
     contrib = ledger.get("contributions") or {}
     vis = ledger.get("visualize") or {}
-    months = [m for m, _ in contrib.get("monthly") or []]
 
     if not offline:
         if vis.get("repo"):
             days = paint_data.star_days(vis["repo"])
             if days:
                 vis["star_days"] = days
-        strata = paint_data.commits_by_month(owner, months)
-        if strata:
-            ledger["strata"] = strata
+        # Keep the busiest 14-day window on record, so the evidence doesn't fade as traffic cools.
+        repo = (cfg.get("saksi") or {}).get("repo")
+        fortnight = paint_data.traffic_fortnight(repo) if repo else None
+        best = ledger.get("saksi_best") or {}
+        if fortnight and fortnight["visitors"] >= int(best.get("visitors", 0)):
+            ledger["saksi_best"] = fortnight
+        ledger.pop("strata", None)
 
     entries = [e for group in cfg["groups"] for e in group["repos"]]
     scanned: dict[str, dict] = {}
@@ -142,7 +150,6 @@ def main() -> int:
     stars = int(vis.get("stars", 0))
     age = int(vis.get("age_days", 0))
     star_img = paint_data.star_curve(vis.get("star_days") or {}, vis.get("created_at") or now.date().isoformat(), now.date())
-    dabs_img = paint_data.contribution_dabs(contrib.get("daily") or [{"date": now.date().isoformat(), "count": 0}])
     stroke, _ = art("stroke.webp")
 
     # ── Stats ──
@@ -152,9 +159,9 @@ def main() -> int:
     nums = {s["key"]: s["number"].format(**numbers) for s in cfg["stats"]}
     pictures = {
         "stars": (*encoded(star_img, 380), 40, True),
-        "contributions": (*encoded(dabs_img, 750, 90), 21, False),
-        "calhacks": (*art("laurel.webp"), 40, False),
-        "arxiv": (*art("paper.webp"), 40, False),
+        "startups": (*art("plate-rezt.webp", 120), 40, False),
+        "calhacks": (*art("laurel.webp", 120), 40, False),
+        "arxiv": (*art("paper.webp", 120), 40, False),
     }
     alts = {}
     for i, s in enumerate(cfg["stats"]):
@@ -167,28 +174,27 @@ def main() -> int:
     for key, sec in cfg["sections"].items():
         write(ROOT / "assets" / f"title-{key}.svg", ra.title(sec["numeral"], sec["word"], sec["deva"], sec["gloss"], stroke), changed)
 
-    # ── Tapas strata ──
-    strata = ledger.get("strata") or []
-    tapas_alt = "Commits by project this year, painted as strata of oil paint."
-    if strata:
-        aliases = cfg.get("strata_aliases") or {}
-        img, slabels, st = paint_data.strata(strata, aliases=aliases)
-        data, size = encoded(img, 1260, 80)
-        k = size[0] / img.width  # labels were placed on the full-size painting
-        slabels = [(n, x * k, y * k) for n, x, y in slabels]
-        month_names = [paint_data.MONTHS[int(m["month"][5:7]) - 1] for m in strata]
-        year = strata[-1]["month"][:4]
-        private = f", plus {st['private']:,} private contributions" if st["private"] else ""  # hidden without a personal token
-        caption = (f"Commits by project, {month_names[0]} – {month_names[-1]} {year}: {st['commits']:,} across "
-                   f"{st['projects']} public repositories{private}. Umber is everything else.")
-        tapas_alt = caption + " Largest layers: " + ", ".join(f"{n} ({c})" for n, c in st["top"]) + "."
-        write(ROOT / "assets" / "tapas.svg", ra.tapas(data, size, slabels, st["colours"], month_names, caption), changed)
+    # ── Sākṣī: proof of use ──
+    best = ledger.get("saksi_best")
+    saksi_alt = "Visualize traffic: who visits, who clones it, and where they come from."
+    if best:
+        names = (cfg.get("saksi") or {}).get("referrers") or {}
+        merged: dict[str, int] = {}
+        for ref, uniques in best.get("referrers") or []:
+            if ref in names:
+                merged[names[ref]] = merged.get(names[ref], 0) + int(uniques)
+        rows = sorted(merged.items(), key=lambda kv: -kv[1])[:8]
+        strokes = paint_data.referrer_strokes(rows, width=1000, row_h=88)
+        data, size = encoded(strokes, 760, 82)
+        svg = ra.saksi(best, rows, data, size)
+        write(ROOT / "assets" / "saksi.svg", svg, changed)
+        saksi_alt = svg.split('aria-label="', 1)[1].split('"', 1)[0]
 
     # ── Signature ──
     write(ROOT / "assets" / "signature.svg", ra.signature(stroke, cfg.get("signature_place", "")), changed)
 
     # ── README ──
-    write(ROOT / "README.md", render_readme.readme(cfg, scanned, now, alts, tapas_alt), changed)
+    write(ROOT / "README.md", render_readme.readme(cfg, scanned, now, alts, saksi_alt), changed)
     write(ROOT / "scan-report.md", scan_report(entries, scanned, now), changed)
 
     if check_only and changed:

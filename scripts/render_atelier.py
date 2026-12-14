@@ -92,34 +92,53 @@ def title(numeral: str, word: str, deva: str, gloss: str, stroke: bytes) -> str:
                 f"{word} ({gloss})")
 
 
-# ── Tapas: the year as strata of paint, one layer per project ───────────────
+# ── Sākṣī: proof of use, from GitHub traffic ─────────────────────────────────
 
-def tapas(art: bytes, art_size: tuple[int, int], labels: list[tuple[str, float, float]],
-          colours: dict[str, tuple[int, int, int]], months: list[str], caption: str) -> str:
+def saksi(fortnight: dict, rows: list[tuple[str, int]], strokes: bytes, strokes_size: tuple[int, int]) -> str:
     W = 840
-    sc = W / art_size[0]
-    ph = art_size[1] * sc
-    H = int(ph + 62)
-    body = [_img(art, 0, 0, W, ph)]
-    dark_text, light_text = [], []
-    for name, x, y in labels:
-        r, g, b = colours[name]
-        on_light = (0.299 * r + 0.587 * g + 0.114 * b) > 150
-        cls = "ld" if on_light else "ll"
-        (dark_text if on_light else light_text).append(name)
-        body.append(f'<text x="{x * sc:.1f}" y="{y * sc + 4:.1f}" text-anchor="middle" class="{cls}">{escape(name)}</text>')
-    body.append(f'<line x1="0" y1="{ph + 2:.1f}" x2="{W}" y2="{ph + 2:.1f}" style="stroke:var(--rule)"/>')
-    step = (W - 36) / max(1, len(months) - 1)
-    for i, m in enumerate(months):
-        body.append(f'<text x="{18 + i * step:.1f}" y="{ph + 20:.1f}" text-anchor="middle" class="m">{m}</text>')
-    body.append(f'<text x="{W / 2}" y="{H - 6}" text-anchor="middle" class="c">{escape(caption)}</text>')
-    css = (f".ld{{font-family:{SANS};font-weight:600;font-size:11.5px;letter-spacing:0.2px;fill:#241a12}}"
-           f".ll{{font-family:{SANS};font-weight:600;font-size:11.5px;letter-spacing:0.2px;fill:rgba(255,248,236,.95);"
-           f"paint-order:stroke;stroke:rgba(0,0,0,.28);stroke-width:2px}}"
-           f".m{{font-family:{SANS};font-size:11.5px;fill:var(--muted)}}"
-           f".c{{font-family:{SANS};font-size:12.5px;fill:var(--muted)}}")
-    return _svg(W, H, {"sans-semibold": "".join(n for n, _, _ in labels), "sans": "".join(months) + caption},
-                css, body, caption)
+    row = 30
+    top = 44
+    H = max(top + row * len(rows), 250) + 14
+    ratio = fortnight["cloners"] / max(1, fortnight["visitors"])
+    share = f"1 in {round(1 / ratio)}" if ratio >= 0.1 else f"{ratio:.0%}"
+    when = f"{_md(fortnight['from'])} – {_md(fortnight['to'])}" if fortnight.get("from") else "busiest 14 days"
+    figs = [
+        (f"{fortnight['visitors']:,}", "unique visitors", "ink"),
+        (f"{fortnight['cloners']:,}", "unique cloners", "ink"),
+        (share, "visitors cloned it to run it", "gold"),
+    ]
+    body = [f'<text x="0" y="22" class="k">Visualize · busiest 14 days ({escape(when)})</text>']
+    for i, (n, label, tone) in enumerate(figs):
+        y = 76 + i * 68
+        body.append(f'<text x="0" y="{y}" class="f {tone}">{escape(n)}</text>')
+        body.append(f'<text x="0" y="{y + 21}" class="l">{escape(label)}</text>')
+    sx = 452
+    sw = 340
+    body.append(f'<text x="{sx - 118}" y="22" class="k">Where they came from</text>')
+    body.append(_img(strokes, sx, top, sw, sw * strokes_size[1] / strokes_size[0]))
+    mx = max(1, max(v for _, v in rows))
+    for i, (name, v) in enumerate(rows):
+        y = top + i * row + row / 2 + 4.5
+        body.append(f'<text x="{sx - 12}" y="{y:.1f}" text-anchor="end" class="r">{escape(name)}</text>')
+        body.append(f'<text x="{sx + max(36 / 1000 * sw, sw * v / mx) + 8:.1f}" y="{y:.1f}" class="v">{v:,}</text>')
+    css = (f".k{{font-family:{SANS};font-size:12.5px;fill:var(--muted)}}"
+           f".f{{font-family:{SANS};font-weight:600;font-size:34px;letter-spacing:-0.8px}}"
+           ".ink{fill:var(--ink)} .gold{fill:var(--gold)}"
+           f".l{{font-family:{SANS};font-size:12.5px;fill:var(--ink2)}}"
+           f".r{{font-family:{SANS};font-weight:500;font-size:12.5px;fill:var(--ink2)}}"
+           f".v{{font-family:{SANS};font-size:12px;fill:var(--muted)}}")
+    label = (f"Visualize, busiest 14 days: {fortnight['visitors']:,} unique visitors, {fortnight['cloners']:,} unique cloners "
+             f"({share} visitors cloned it). Top sources: " + ", ".join(f"{n} {v:,}" for n, v in rows) + ".")
+    return _svg(W, H, {"sans-semibold": "".join(n for n, _, _ in figs),
+                       "sans": "Visualize · busiest 14 days ()" + when + "".join(l for _, l, _ in figs) + "Where they came from"
+                               + "".join(f"{v:,}" for _, v in rows),
+                       "sans-medium": "".join(n for n, _ in rows)}, css, body, label)
+
+
+def _md(day: str) -> str:
+    import datetime as _dt
+    d = _dt.date.fromisoformat(day)
+    return f"{d.strftime('%b')} {d.day}"
 
 
 # ── Signature: इति, then the name signed in Ballet ───────────────────────────

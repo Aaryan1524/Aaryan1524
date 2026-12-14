@@ -9,10 +9,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SVG_LIMIT = 180 * 1024
-SECTIONS = ("HERO", "STATS", "PANCARATNA", "ABHYASA", "TAPAS", "JIJNASA", "FOOTER")
-PLATES = [f"stat-{k}.svg" for k in ("stars", "contributions", "calhacks", "arxiv")] + \
-         [f"title-{k}.svg" for k in ("pancaratna", "abhyasa", "tapas", "jijnasa")] + \
-         ["tapas.svg", "signature.svg"]
+SECTIONS = ("HERO", "STATS", "PANCARATNA", "ABHYASA", "JIJNASA", "SAKSI", "FOOTER")
+PLATES = [f"stat-{k}.svg" for k in ("stars", "startups", "calhacks", "arxiv")] + \
+         [f"title-{k}.svg" for k in ("pancaratna", "abhyasa", "jijnasa", "saksi")] + \
+         ["saksi.svg", "signature.svg"]
 
 
 def fail(message: str) -> None:
@@ -42,7 +42,7 @@ def main() -> int:
         if f"<!-- {marker}:START -->" not in readme or f"<!-- {marker}:END -->" not in readme:
             fail(f"README missing section: {marker}")
 
-    for anchor in ("pancaratna", "abhyasa", "tapas", "jijnasa"):
+    for anchor in ("pancaratna", "abhyasa", "jijnasa", "saksi"):
         if f'<a id="{anchor}"></a>' not in readme or f'href="#{anchor}"' not in readme:
             fail(f"section link or anchor missing: #{anchor}")
 

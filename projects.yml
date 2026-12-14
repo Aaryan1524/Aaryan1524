@@ -20,11 +20,11 @@ traffic_repos:
 
 # --- Hero ------------------------------------------------------------------
 hero:
-  tagline: "Curious about Applied AI & RSI."
+  tagline: "Building AI agents that explain visually and improve themselves."
   credits:
     - text: "Creator of "
       link: { label: Visualize, url: "https://github.com/Aaryan1524/Visualize" }
-    - text: " · Founder, REZT · Co-founder, "
+    - text: " · Founder of REZT · Co-founder of "
       link: { label: "Te Vārtā", url: "https://www.tevarta.com" }
     - text: " · FIU CS ’27"
 
@@ -34,10 +34,10 @@ stats:
     number: "{stars}"
     label: "Visualize stars in {age} days"
     url: https://github.com/Aaryan1524/Visualize
-  - key: contributions
-    number: "{contributions}"
-    label: "contributions this year"
-    url: https://github.com/Aaryan1524
+  - key: startups
+    number: "2"
+    label: "startups · founder & co-founder"
+    url: https://aaryangajula.com
   - key: calhacks
     number: "1st"
     label: "Cal Hacks 13.0 · Microsoft track"
@@ -49,10 +49,10 @@ stats:
 
 # --- Section titles: Devanagari numeral, Ballet word, Devanagari, gloss ----
 sections:
-  pancaratna: { numeral: "१", word: "Pañcaratna", deva: "पञ्चरत्न", gloss: "pañca-ratna — five jewels" }
-  abhyasa:    { numeral: "२", word: "Abhyāsa",    deva: "अभ्यास",   gloss: "abhyāsa — practice" }
-  tapas:      { numeral: "३", word: "Tapas",      deva: "तपस्",     gloss: "tapas — sustained effort" }
-  jijnasa:    { numeral: "४", word: "Jijñāsā",    deva: "जिज्ञासा",  gloss: "jijñāsā — the desire to know" }
+  pancaratna: { numeral: "१", word: "Pañcaratna", deva: "पञ्चरत्न", gloss: "selected work" }
+  abhyasa:    { numeral: "२", word: "Abhyāsa",    deva: "अभ्यास",   gloss: "other projects" }
+  jijnasa:    { numeral: "३", word: "Jijñāsā",    deva: "जिज्ञासा",  gloss: "what's next" }
+  saksi:      { numeral: "४", word: "Sākṣī",      deva: "साक्षी",    gloss: "proof of use" }
 
 # --- १ Pañcaratna: five main works, each with an oil plate ------------------
 flagships:
@@ -134,6 +134,7 @@ jijnasa:
     plate_alt: "Oil study of an easel whose canvas already holds the figure"
     desc: "Visualize should become the default way an AI agent explains something visually. Someone asks, the right figure appears, and they never need to know Visualize exists. That’s what I’m building toward."
     credit: "Now"
+    link_stack: true
     stack:
       - [Visualize, "https://github.com/Aaryan1524/Visualize"]
       - ["live ↗", "https://aaryan1524.github.io/Visualize"]
@@ -142,32 +143,39 @@ jijnasa:
     plate_alt: "Oil study of a golden logarithmic spiral"
     desc: "Working out how AI agents can reliably improve themselves, building on EOAI’s pre-registered blind tests of regret-guided self-improvement."
     credit: "Next"
+    link_stack: true
     stack:
       - [EOAI, "https://github.com/Aaryan1524/EOAI"]
       - [AccountableAI, "https://github.com/ozr0013/AccountableAI"]
 
-# --- २ Abhyāsa: every other study, newest first ----------------------------
+# --- २ Abhyāsa: five on show, newest first; the rest collapse under "More projects"
 groups:
   - name: Abhyāsa
     repos:
+      - repo: Aaryan1524/EOAI
+        title: EOAI
+        line: "Independent implementation of the GUARD paper: a pre-registered, blind test of regret-guided self-improvement on a stateful enterprise-operations agent, scored by an oracle the improver can't see."
       - repo: Aaryan1524/UnslopAI
         title: UnslopAI
         line: "Visual-DNA extraction, style-tile checkpoints and 8-axis design QA for agents."
-      - repo: Aaryan1524/EOAI
-        title: EOAI
-        line: "Pre-registered blind test of regret-guided self-improvement on a stateful tool-calling agent."
-      - repo: Aaryan1524/FocusLedger
-        title: FocusLedger
-        line: "Local-only session tracker: on-device Gemma 12B and Apple Vision OCR."
       - repo: Aaryan1524/ReccursiveCommits
         title: Recursive Commits
         line: "Offline-first Rust CLI that schedules verified changes across Git repositories."
-      - repo: Aaryan1524/ClaudeSentinel
-        title: Claude Sentinel
-        line: "macOS daemon that alerts you the instant your Claude usage window resets."
+      - repo: Aaryan1524/ShellHacksBench
+        title: ShellHacksBench
+        line: "Benchmarks a hackathon project against 700+ real historical submissions, winners and prize criteria before you pitch."
       - repo: Aaryan1524/Shadow-PrincetonHacks-Education-Track-
         title: Shadow
         line: "Meta Ray-Ban smart-glasses coach with real-time CV and audio feedback."
+  - name: More projects
+    collapsed: true
+    repos:
+      - repo: Aaryan1524/FocusLedger
+        title: FocusLedger
+        line: "Local-only session tracker: on-device Gemma 12B and Apple Vision OCR."
+      - repo: Aaryan1524/ClaudeSentinel
+        title: Claude Sentinel
+        line: "macOS daemon that alerts you the instant your Claude usage window resets."
       - repo: Aaryan1524/RepoParser
         title: RepoParser
         line: "RAG pipeline over an ingested GitHub repository."
@@ -178,14 +186,22 @@ groups:
         title: Personal Trading
         line: "Quantitative market scenario modeling."
 
-# --- ३ Tapas: display names for repos that appear as layers in the strata ---
-strata_aliases:
-  ReccursiveCommits: "Recursive Commits"
-  TeVarta: "Te Vārtā"
-  LitigenceCaseStudy: "Litigence"
-  Shadow-PrincetonHacks-Education-Track-: "Shadow"
-  AI-loan-Repayment-: "AI Loan Repayment"
-  Personal_trading: "Personal Trading"
+# --- ४ Sākṣī: evidence that people use the work, from GitHub traffic ----------
+saksi:
+  repo: Aaryan1524/Visualize
+  referrers:
+    t.co: X
+    com.reddit.frontpage: Reddit
+    reddit.com: Reddit
+    Google: Google
+    github.com: GitHub
+    youtube.com: YouTube
+    news.ycombinator.com: Hacker News
+    l.threads.com: Threads
+    trendshift.io: Trendshift
+    linkedin.com: LinkedIn
+    com.linkedin.android: LinkedIn
+    lnkd.in: LinkedIn
 
 # --- Footer ----------------------------------------------------------------
 signature_place: "Miami, MMXXVI"
