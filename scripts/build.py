@@ -153,12 +153,13 @@ def main() -> int:
     stroke, _ = art("stroke.webp")
 
     # ── Stats ──
-    numbers = {"stars": f"{stars:,}", "forks": f"{int(vis.get('forks', 0)):,}"}
+    best14 = ledger.get("saksi_best") or {}
+    numbers = {"stars": f"{stars:,}", "visitors": f"{int(best14.get('visitors', 0)):,}"}
     labels = {s["key"]: s["label"].format(age=age) for s in cfg["stats"]}
     nums = {s["key"]: s["number"].format(**numbers) for s in cfg["stats"]}
     pictures = {
         "stars": (*encoded(star_img, 380), 40, True),
-        "forks": (*art("fork.webp", 120), 40, False),
+        "visitors": (*art("eye.webp", 120), 40, False),
         "calhacks": (*art("laurel.webp", 120), 40, False),
         "arxiv": (*art("paper.webp", 120), 40, False),
     }
