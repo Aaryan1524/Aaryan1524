@@ -1,31 +1,34 @@
 #!/usr/bin/env python3
-"""Rebuild Aaryan1524's minimal GitHub profile from projects.yml and live GitHub data.
+"""Rebuild Aaryan1524's Atelier profile from projects.yml and live GitHub data.
 
-  python scripts/build.py             full live build (GitHub API + SVGs + README)
-  python scripts/build.py --offline   rebuild SVGs & README from data/analytics.json
+  python scripts/build.py             full live build (GitHub API, paintings, SVGs, README)
+  python scripts/build.py --offline   rebuild from data/analytics.json and data/repos_cache.json
   python scripts/build.py --check     fail if a rebuild would change anything
+
+The fixed paintings live in assets/art/. Three paintings are repainted from data
+on every build (Visualize's star curve, the contribution dabs, the Tapas strata)
+and embedded straight into their SVGs.
 """
 
 from __future__ import annotations
 
-import html
+import io
 import json
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import datetime
 from pathlib import Path
 
 import yaml
+from PIL import Image
 
 import analytics
-import render_craft
-import render_dynamics
-import render_hero
+import paint_data
+import render_atelier as ra
 import render_readme
-import render_systems
 import scan
 
 ROOT = Path(__file__).resolve().parent.parent
-BORN = 2004
+ART = ROOT / "assets" / "art"
 REPO_CACHE_PATH = ROOT / "data" / "repos_cache.json"
 
 
@@ -34,29 +37,12 @@ def load(name: str) -> dict:
         return yaml.safe_load(handle)
 
 
-def version_string(entries: list[dict], scanned: dict, ledger: dict, now: datetime) -> str:
-    major = now.year - BORN
-    recent = now - timedelta(days=30)
-    minor = sum(
-        1 for entry in entries
-        if (meta := scanned.get(entry["repo"]))
-        and not meta.get("missing")
-        and meta.get("pushed_at")
-        and meta["pushed_at"] > recent
-    )
-    patch = int((ledger.get("contributions") or {}).get("total", 0))
-    return f"v{major}.{minor}.{patch}"
-
-
-def scan_report(entries: list[dict], scanned: dict, conflicts: list[str], now: datetime) -> str:
+def scan_report(entries: list[dict], scanned: dict, now: datetime) -> str:
     lines = [
-        "# Scan report",
-        "",
+        "# Scan report", "",
         f"Generated {now.strftime('%Y-%m-%d')} by `scripts/build.py`.",
-        "Internal hygiene notes. Nothing here is published.",
-        "",
-        "## Listed repos needing attention",
-        "",
+        "Internal hygiene notes. Nothing here is published.", "",
+        "## Listed repos needing attention", "",
     ]
     flagged = 0
     for entry in entries:
@@ -78,9 +64,6 @@ def scan_report(entries: list[dict], scanned: dict, conflicts: list[str], now: d
             lines.append(f"- **{entry['repo']}** — " + "; ".join(notes))
     if not flagged:
         lines.append("- Nothing flagged.")
-
-    lines += ["", "## Detection conflicts", ""]
-    lines += [f"- {c}" for c in conflicts] or ["- None."]
     return "\n".join(lines) + "\n"
 
 
@@ -108,134 +91,110 @@ def write(path: Path, text: str, changed: list[str]) -> None:
         changed.append(str(path.relative_to(ROOT)))
 
 
+def art(name: str) -> tuple[bytes, tuple[int, int]]:
+    data = (ART / name).read_bytes()
+    return data, Image.open(io.BytesIO(data)).size
+
+
+def encoded(img: Image.Image, width: int | None = None, quality: int = 86) -> tuple[bytes, tuple[int, int]]:
+    if width and img.width > width:
+        img = img.resize((width, round(img.height * width / img.width)), Image.Resampling.LANCZOS)
+    return paint_data.webp(img, quality), img.size
+
+
 def main() -> int:
     check_only = "--check" in sys.argv
     offline = "--offline" in sys.argv
-    config = load("projects.yml")
+    cfg = load("projects.yml")
     rules = load("detect_rules.yml")
     now = render_readme.now_utc()
+    owner = cfg["owner"]
 
-    owner = config["owner"]
-    declared_mode = config.get("settings", {}).get("table_mode") == "declared"
-
-    ledger = analytics.collect(
-        owner, now, traffic_repos=config.get("traffic_repos") or [], offline=offline
-    )
-
-    entries = [e for group in config["groups"] for e in group["repos"]]
-    sys_entries = [
-        {"repo": s["repo"], "title": s["title"], "line": "", "in_matrix": True}
-        for s in (config.get("systems") or []) if s.get("repo")
-    ]
-
-    scanned: dict[str, dict] = {}
-    conflicts: list[str] = []
-
-    if offline and REPO_CACHE_PATH.exists():
-        raw_cache = json.loads(REPO_CACHE_PATH.read_text())
-        for k, v in raw_cache.items():
-            scanned[k] = _deserialize_meta(v)
-    else:
-        for entry in sys_entries + entries:
-            if entry["repo"] in scanned:
-                continue
-            meta = scan.scan_repo(entry, rules, want_matrix=True)
-            if not meta.get("missing"):
-                for layer, value in (entry.get("declared") or {}).items():
-                    found = meta["detected"].get(layer)
-                    if found and found["label"] != value:
-                        conflicts.append(
-                            f"{entry['repo']} · {layer}: declared `{value}`, "
-                            f"scan found `{found['label']}` in `{found['evidence']}`"
-                        )
-                    meta["detected"][layer] = {"label": value, "evidence": None}
-                if declared_mode:
-                    for layer in scan.LAYERS:
-                        if layer not in (entry.get("declared") or {}):
-                            meta["detected"][layer] = None
-            scanned[entry["repo"]] = meta
-
-    version = version_string(entries, scanned, ledger, now)
-    changed: list[str] = []
+    ledger = analytics.collect(owner, now, traffic_repos=cfg.get("traffic_repos") or [], offline=offline)
+    contrib = ledger.get("contributions") or {}
+    vis = ledger.get("visualize") or {}
+    months = [m for m, _ in contrib.get("monthly") or []]
 
     if not offline:
+        if vis.get("repo"):
+            days = paint_data.star_days(vis["repo"])
+            if days:
+                vis["star_days"] = days
+        strata = paint_data.commits_by_month(owner, months)
+        if strata:
+            ledger["strata"] = strata
+
+    entries = [e for group in cfg["groups"] for e in group["repos"]]
+    scanned: dict[str, dict] = {}
+    if offline and REPO_CACHE_PATH.exists():
+        scanned = {k: _deserialize_meta(v) for k, v in json.loads(REPO_CACHE_PATH.read_text()).items()}
+    else:
+        for entry in entries:
+            scanned[entry["repo"]] = scan.scan_repo(entry, rules, want_matrix=False)
+
+    changed: list[str] = []
+    if not offline:
         write(analytics.LEDGER_PATH, analytics.save_ledger(ledger), changed)
-        cache_dump = json.dumps(
-            {k: _serialize_meta(v) for k, v in scanned.items() if not v.get("missing")},
-            indent=2, sort_keys=True,
-        ) + "\n"
-        write(REPO_CACHE_PATH, cache_dump, changed)
+        cache = {k: _serialize_meta(v) for k, v in scanned.items() if not v.get("missing")}
+        write(REPO_CACHE_PATH, json.dumps(cache, indent=2, sort_keys=True) + "\n", changed)
 
-    # Render clean, unboxed transparent SVGs
-    hero_svg = render_hero.render(ledger, version)
-    dynamics_svg = render_dynamics.render(ledger)
-    systems_svg = render_systems.render(config.get("systems") or [], ledger)
-    exploring_svg = render_craft.render(config.get("exploring") or [], config.get("journey") or [])
+    # ── Paintings drawn from data ──
+    stars = int(vis.get("stars", 0))
+    age = int(vis.get("age_days", 0))
+    star_img = paint_data.star_curve(vis.get("star_days") or {}, vis.get("created_at") or now.date().isoformat(), now.date())
+    dabs_img = paint_data.contribution_dabs(contrib.get("daily") or [{"date": now.date().isoformat(), "count": 0}])
+    stroke, _ = art("stroke.webp")
 
-    write(ROOT / "assets" / "hero-text.svg", hero_svg, changed)
-    write(ROOT / "assets" / "dynamics.svg", dynamics_svg, changed)
-    write(ROOT / "assets" / "systems.svg", systems_svg, changed)
-    write(ROOT / "assets" / "exploring.svg", exploring_svg, changed)
+    # ── Stats ──
+    total = int(contrib.get("total", 0))
+    numbers = {"stars": f"{stars:,}", "contributions": f"{total:,}"}
+    labels = {s["key"]: s["label"].format(age=age) for s in cfg["stats"]}
+    nums = {s["key"]: s["number"].format(**numbers) for s in cfg["stats"]}
+    pictures = {
+        "stars": (*encoded(star_img, 380), 40, True),
+        "contributions": (*encoded(dabs_img, 750, 90), 21, False),
+        "calhacks": (*art("laurel.webp"), 40, False),
+        "arxiv": (*art("paper.webp"), 40, False),
+    }
+    alts = {}
+    for i, s in enumerate(cfg["stats"]):
+        data, size, h, star = pictures[s["key"]]
+        svg = ra.stat(data, size, h, nums[s["key"]], labels[s["key"]], first=(i == 0), star=star)
+        write(ROOT / "assets" / f"stat-{s['key']}.svg", svg, changed)
+        alts[s["key"]] = f"{nums[s['key']]}{' ★' if star else ''} — {labels[s['key']]}"
 
-    # Build source-verified stack matrix
-    seen: set[str] = set()
-    matrix_rows: list[tuple[dict, dict]] = []
-    for entry in sys_entries + entries:
-        repo = entry["repo"]
-        if repo in seen:
-            continue
-        seen.add(repo)
-        meta = scanned.get(repo)
-        if entry.get("in_matrix") and meta and not meta.get("missing"):
-            if sum(bool((meta.get("detected") or {}).get(layer)) for layer in scan.LAYERS) >= 3:
-                matrix_rows.append((entry, meta))
-    matrix_rows.sort(key=lambda row: row[1].get("pushed_at") or now, reverse=True)
+    # ── Section titles ──
+    for key, sec in cfg["sections"].items():
+        write(ROOT / "assets" / f"title-{key}.svg", ra.title(sec["numeral"], sec["word"], sec["deva"], sec["gloss"], stroke), changed)
 
-    # Splice README.md marker blocks
-    readme = (ROOT / "README.md").read_text()
-    readme = render_readme.splice(
-        readme, "HERO",
-        render_readme.hero_block(html.escape(render_hero.alt_text(ledger), quote=True)),
-    )
-    readme = render_readme.splice(
-        readme, "DYNAMICS",
-        render_readme.dynamics_block(html.escape(render_dynamics.alt_text(ledger), quote=True), owner),
-    )
-    readme = render_readme.splice(
-        readme, "SYSTEMS",
-        render_readme.systems_block(html.escape(render_systems.alt_text(config.get("systems") or []), quote=True)),
-    )
-    readme = render_readme.splice(
-        readme, "EXPLORING",
-        render_readme.exploring_block(
-            html.escape(render_craft.alt_text(config.get("exploring") or [], config.get("journey") or []), quote=True)
-        ),
-    )
-    readme = render_readme.splice(
-        readme, "REPOS",
-        render_readme.repos_block(config["groups"], scanned, now),
-    )
-    readme = render_readme.splice(
-        readme, "MATRIX",
-        render_readme.matrix_block(matrix_rows, now),
-    )
-    readme = render_readme.splice(
-        readme, "FOOTER",
-        render_readme.footer_block(config.get("stack_line", ""), config.get("links", {})),
-    )
-    write(ROOT / "README.md", readme, changed)
-    write(ROOT / "scan-report.md", scan_report(entries, scanned, conflicts, now), changed)
+    # ── Tapas strata ──
+    strata = ledger.get("strata") or []
+    tapas_alt = "Commits by project this year, painted as strata of oil paint."
+    if strata:
+        aliases = cfg.get("strata_aliases") or {}
+        img, slabels, st = paint_data.strata(strata, aliases=aliases)
+        data, size = encoded(img, 1260, 80)
+        k = size[0] / img.width  # labels were placed on the full-size painting
+        slabels = [(n, x * k, y * k) for n, x, y in slabels]
+        month_names = [paint_data.MONTHS[int(m["month"][5:7]) - 1] for m in strata]
+        year = strata[-1]["month"][:4]
+        caption = (f"Commits by project, {month_names[0]} – {month_names[-1]} {year}: {st['commits']:,} across "
+                   f"{st['projects']} public repositories, plus {st['private']:,} private contributions. Umber is everything else.")
+        tapas_alt = caption + " Largest layers: " + ", ".join(f"{n} ({c})" for n, c in st["top"]) + "."
+        write(ROOT / "assets" / "tapas.svg", ra.tapas(data, size, slabels, st["colours"], month_names, caption), changed)
+
+    # ── Signature ──
+    write(ROOT / "assets" / "signature.svg", ra.signature(stroke, cfg.get("signature_place", "")), changed)
+
+    # ── README ──
+    write(ROOT / "README.md", render_readme.readme(cfg, scanned, now, alts, tapas_alt), changed)
+    write(ROOT / "scan-report.md", scan_report(entries, scanned, now), changed)
 
     if check_only and changed:
         print("Rebuild would change: " + ", ".join(changed))
         return 1
-    print(
-        f"{version} · hero {len(hero_svg.encode()) // 1024} KB · "
-        f"dynamics {len(dynamics_svg.encode()) // 1024} KB · "
-        f"systems {len(systems_svg.encode()) // 1024} KB · "
-        f"exploring {len(exploring_svg.encode()) // 1024} KB · "
-        f"{len(matrix_rows)} matrix rows"
-    )
+    sizes = {p.name: p.stat().st_size // 1024 for p in (ROOT / "assets").glob("*.svg")}
+    print("svg KB: " + ", ".join(f"{k} {v}" for k, v in sorted(sizes.items())))
     print("changed: " + (", ".join(changed) if changed else "nothing"))
     return 0
 

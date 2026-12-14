@@ -1,92 +1,127 @@
 <!-- HERO:START -->
 
 <p align="center">
-  <a href="https://aaryangajula.com"><img src="assets/hero-text.svg" width="56%" alt="Aaryan Gajula — Engineer, Researcher, Artist. Building agent tooling, visual compilers, and graph systems. Visualize: 2,012 stars and 228 forks; 2,420 contributions in the last year; 1st place Microsoft track at Cal Hacks 13.0."></a>&nbsp;
-  <a href="https://aaryangajula.com">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/ironman-oil-dark.webp">
-      <source media="(prefers-color-scheme: light)" srcset="assets/ironman-oil-light.webp">
-      <img src="assets/ironman-oil-dark.webp" width="40%" alt="Alla Prima impasto oil painting of Iron Man with subtle magnetic dipole field lines">
-    </picture>
-  </a>
+  <img src="assets/art/kotinos-left.webp" width="8%" alt="">&nbsp;&nbsp;<img src="assets/art/name-oil.webp" width="62%" alt="Aaryan Gajula, lettered in Ballet and painted in impasto oil">&nbsp;&nbsp;<img src="assets/art/kotinos-right.webp" width="8%" alt="">
 </p>
+
+<p align="center"><b>Curious about Applied AI &amp; RSI.</b><br><sub><i>Creator of <a href="https://github.com/Aaryan1524/Visualize">Visualize</a> · Founder, REZT · Co-founder, <a href="https://www.tevarta.com">Te Vārtā</a> · FIU CS ’27</i></sub></p>
 
 <!-- HERO:END -->
 
-<!-- DYNAMICS:START -->
+<!-- STATS:START -->
 
 <p align="center">
-  <img src="assets/dynamics.svg" width="100%" alt="Dynamics: 2,420 contributions over 12 months (peak 116/day), Visualize growing at 61.0 stars/day (2,012 stars, 228 forks).">
+  <a href="https://github.com/Aaryan1524/Visualize"><img src="assets/stat-stars.svg" width="24%" alt="2,015 ★ — Visualize stars in 33 days"></a>
+  <a href="https://github.com/Aaryan1524"><img src="assets/stat-contributions.svg" width="24%" alt="2,420 — contributions this year"></a>
+  <a href="https://github.com/ozr0013/AccountableAI"><img src="assets/stat-calhacks.svg" width="24%" alt="1st — Cal Hacks 13.0 · Microsoft track"></a>
+  <a href="https://arxiv.org/abs/2608.15273"><img src="assets/stat-arxiv.svg" width="24%" alt="arXiv — first-author paper, 2026"></a>
 </p>
 
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=Aaryan1524&label=VIEWS&color=eab963&labelColor=0d1117&style=flat-square" alt="Live GitHub profile views">&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://aaryangajula.com"><strong>aaryangajula.com ↗</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/Aaryan1524/Visualize"><strong>Visualize ↗</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://www.tevarta.com"><strong>Te Vārtā ↗</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://arxiv.org/abs/2608.15273"><strong>arXiv:2608.15273 ↗</strong></a>
-</p>
+<p align="center"><sub><a href="#pancaratna">Pañcaratna</a> · <a href="#abhyasa">Abhyāsa</a> · <a href="#tapas">Tapas</a> · <a href="#jijnasa">Jijñāsā</a> &nbsp;|&nbsp; <a href="https://aaryangajula.com">aaryangajula.com ↗</a></sub></p>
 
-<!-- DYNAMICS:END -->
+<!-- STATS:END -->
 
-<!-- SYSTEMS:START -->
+<!-- PANCARATNA:START -->
 
-<p align="center">
-  <a href="https://github.com/Aaryan1524/Visualize"><img src="assets/systems.svg" width="100%" alt="Selected Systems: Visualize — Agent Skill compiling a one-line prompt into a standalone Three.js 3D CAD model or 2D tactile simulation with Kokoro narration and headless visual QA.; REZT — macOS SwiftUI companion and hosted dashboard tracking Claude Code, Codex, and Antigravity 5-hour usage windows with Telegram &amp; Mac reset alerts. Zero tokens stored.; Te Vārtā — Personal news-intelligence engine built on a Neo4j entity-relation knowledge graph; LLMs run only at the presentation layer.; AccountableAI &amp; EOAI — LangGraph oversight rules + independent disprover loop (9/9 hard cases, 8/8 bad alerts caught); pre-registered blind regret-minimization tests for tool-calling agents.; RemiVoice — Voice-first dual-agent (conversational + image generation) reminiscence therapy system for mild dementia care, built with Dr. Chen Chen at FIU."></a>
-</p>
+<a id="pancaratna"></a>
+<p><img src="assets/title-pancaratna.svg" width="100%" alt="Pañcaratna (pañca-ratna — five jewels)"></p>
 
-<!-- SYSTEMS:END -->
+<a href="https://aaryan1524.github.io/Visualize"><img src="assets/art/plate-visualize.webp" align="left" width="56%" alt="Visualize — oil study of an exploded gear mechanism; opens the live site"></a>
 
-<!-- EXPLORING:START -->
+<h3><a href="https://github.com/Aaryan1524/Visualize">Visualize</a></h3>
+<p><sub>Compiles a one-line prompt into a standalone Three.js 3D CAD model or 2D tactile simulation, with Kokoro narration and headless visual QA.</sub><br><sub><i>Agent Skill</i> — <a href="https://threejs.org">Three.js</a> · <a href="https://www.khronos.org/webgl/">WebGL</a> · <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro TTS</a> · <a href="https://claude.com/claude-code">Claude Code</a> · <a href="https://github.com/openai/codex">Codex</a> · <a href="https://antigravity.google">Antigravity</a> · <a href="https://aaryan1524.github.io/Visualize">live ↗</a></sub></p>
 
-<p align="center">
-  <img src="assets/exploring.svg" width="100%" alt="Currently Exploring: Executable visual synthesis: Compiling prose into verified Three.js orthographic 3D scenes and spring-driven 2D diagrams checked by headless Chrome QA.; Verifiable &amp; self-improving agents: Pre-registered blind tests of regret-guided tool calling, adversarial verifier loops, and multi-call claim grounding.; On-device &amp; local-first tooling: Apple Vision OCR + local Gemma 12B session tracking, zero-token CLI usage monitors, and offline Git DAG scheduling in Rust.. Origin trajectory: Mumbai, IN (ORIGIN) → Auburn, AL (NOV 2023) → Miami, FL (2025 – 2026) → Now (LATE 2026).">
-</p>
+<br clear="left">
 
-<!-- EXPLORING:END -->
+<img src="assets/art/plate-rezt.webp" align="right" height="180" alt="REZT — oil study of an hourglass">
 
-<!-- REPOS:START -->
+<h3><a href="https://aaryangajula.com">REZT</a></h3>
+<p><sub>A macOS SwiftUI companion and hosted dashboard that tracks Claude Code, Codex and Antigravity five-hour usage windows, with Telegram and Mac reset alerts. Zero tokens stored.</sub><br><sub><i>Founder &amp; CEO · live beta</i> — <a href="https://www.python.org">Python</a> · <a href="https://developer.apple.com/xcode/swiftui/">SwiftUI</a> · <a href="https://sqlite.org">SQLite</a> · <a href="https://upstash.com/docs/qstash">QStash</a> · <a href="https://core.telegram.org/bots">Telegram</a></sub></p>
 
-### Open-source index
+<br clear="right">
 
-| Repository | What it does | Stack | Activity |
-|---|---|---|---|
-| [**Visualize**](https://github.com/Aaryan1524/Visualize) &nbsp;`★ 2,012` | Agent Skill compiling a one-line prompt into an interactive 3D/2D visual explanation with voice & QA | `HTML` | today |
-| [**UnslopAI**](https://github.com/Aaryan1524/UnslopAI) | Portable Agent Skill for visual-DNA extraction, Hero Style Tile checkpoints & 8-axis Design QA | `JavaScript` | 16d ago |
-| [**EOAI**](https://github.com/Aaryan1524/EOAI) | Pre-registered blind test of GUARD regret-guided self-improvement on a stateful tool-calling agent | `Python` | 22d ago |
-| [**FocusLedger**](https://github.com/Aaryan1524/FocusLedger) &nbsp;`★ 2` | Local-only work-session tracker using on-device Gemma 12B and Apple Vision OCR | `Python` | 13d ago |
-| [**Recursive Commits**](https://github.com/Aaryan1524/ReccursiveCommits) | Offline-first Rust CLI for scheduling verified software changes across Git repositories | `Rust` | 2mo ago |
-| [**Claude Sentinel**](https://github.com/Aaryan1524/ClaudeSentinel) &nbsp;`★ 8` | Background macOS daemon notifying the instant your Claude usage window resets | `Python` | 5mo ago |
-| [**Shadow**](https://github.com/Aaryan1524/Shadow-PrincetonHacks-Education-Track-) | Meta Ray-Ban smart-glasses coach delivering real-time CV & audio feedback | `Python` | 5mo ago |
-| [**RepoParser**](https://github.com/Aaryan1524/RepoParser) | RAG pipeline over an ingested GitHub repository | `Python` | 10mo ago |
-| [**AI Loan Repayment**](https://github.com/Aaryan1524/AI-loan-Repayment-) | Repayment scenario modeling dashboard (Next.js + Supabase + Claude) | `TypeScript` | 9mo ago |
-| [**Personal Trading**](https://github.com/Aaryan1524/Personal_trading) | Quantitative market scenario modeling | `Python` | 6mo ago |
+<img src="assets/art/plate-tevarta.webp" align="left" height="180" alt="Te Vārtā — oil study of a knowledge graph">
 
-<!-- REPOS:END -->
+<h3><a href="https://www.tevarta.com">Te Vārtā</a></h3>
+<p><sub>A personal news-intelligence engine built on a Neo4j entity-relation knowledge graph. LLMs run only at the presentation layer.</sub><br><sub><i>Co-founder</i> — <a href="https://neo4j.com">Neo4j</a> · <a href="https://fastapi.tiangolo.com">FastAPI</a> · <a href="https://www.postgresql.org">PostgreSQL</a> · <a href="https://www.anthropic.com/api">Claude API</a> · <a href="https://www.swift.org">Swift</a> · <a href="https://github.com/Aaryan1524/TeVarta">repository</a></sub></p>
 
-<details>
-<summary>Evidence: where each stack layer was detected in source</summary>
+<br clear="left">
 
-Each cell is read directly from repository source and links to the file that proves it.
+<img src="assets/art/plate-accountable.webp" align="right" height="180" alt="AccountableAI — oil study of a balance scale">
 
-<!-- MATRIX:START -->
+<h3><a href="https://github.com/ozr0013/AccountableAI">AccountableAI</a></h3>
+<p><sub>Reliable agent orchestration for enterprise accounts payable: three LangGraph agents read agreements, chase unpaid invoices and audit statements against the bank, while a verifier tries to disprove every alert first and nothing can move money. 9/9 scenarios, 8/8 bad alerts caught.</sub><br><sub><i>Winner, Microsoft track · Cal Hacks 13.0</i> — <a href="https://langchain-ai.github.io/langgraph/">LangGraph</a> · <a href="https://www.anthropic.com/api">Claude API</a> · <a href="https://fastapi.tiangolo.com">FastAPI</a> · <a href="https://spacetimedb.com">SpacetimeDB</a> · <a href="https://tryaccountableai.com">site ↗</a></sub></p>
 
-| Project | Interface | API | Data | AI | Deploy | Idea → shipped |
-|---|---|---|---|---|---|---|
-| [Te Vārtā](https://github.com/Aaryan1524/TeVarta) | iOS | FastAPI | Postgres | — | Actions | 1 day |
-| [Shadow](https://github.com/Aaryan1524/Shadow-PrincetonHacks-Education-Track-) | [iOS](https://github.com/Aaryan1524/Shadow-PrincetonHacks-Education-Track-/blob/main/Shadow/ContentView.swift) | [FastAPI](https://github.com/Aaryan1524/Shadow-PrincetonHacks-Education-Track-/blob/main/backend/requirements.txt) | — | [Claude API](https://github.com/Aaryan1524/Shadow-PrincetonHacks-Education-Track-/blob/main/backend/requirements.txt) | — | — |
-| [Claude Sentinel](https://github.com/Aaryan1524/ClaudeSentinel) | [CLI](https://github.com/Aaryan1524/ClaudeSentinel/blob/main/claude_usage_watcher.py) | — | [JSON state](https://github.com/Aaryan1524/ClaudeSentinel/blob/main/claude_usage_watcher.py) | — | [launchd](https://github.com/Aaryan1524/ClaudeSentinel/blob/main/launchd/com.claude-usage-watcher.plist) | 0 days |
-| [Personal Trading](https://github.com/Aaryan1524/Personal_trading) | [HTML](https://github.com/Aaryan1524/Personal_trading/blob/main/nifty-ai/frontend/index.html) | [FastAPI](https://github.com/Aaryan1524/Personal_trading/blob/main/nifty-ai/requirements.txt) | — | [Claude API](https://github.com/Aaryan1524/Personal_trading/blob/main/nifty-ai/requirements.txt) | — | — |
-| [AI Loan Repayment](https://github.com/Aaryan1524/AI-loan-Repayment-) | [Next.js](https://github.com/Aaryan1524/AI-loan-Repayment-/blob/main/package.json) | [Next API](https://github.com/Aaryan1524/AI-loan-Repayment-/blob/main/src/app/api/advice/route.ts) | [Supabase](https://github.com/Aaryan1524/AI-loan-Repayment-/blob/main/package.json) | [Claude API](https://github.com/Aaryan1524/AI-loan-Repayment-/blob/main/package.json) | — | — |
+<br clear="right">
 
-*Cells detected from source on 2026-12-14.*
+<img src="assets/art/plate-remivoice.webp" align="left" height="180" alt="RemiVoice — oil study of a gramophone">
 
-<!-- MATRIX:END -->
+<h3><a href="https://arxiv.org/abs/2608.15273">RemiVoice</a></h3>
+<p><sub>A voice-first, dual-agent reminiscence-therapy system — conversation plus image generation — for mild dementia care, built with Dr. Chen Chen at FIU.</sub><br><sub><i>First author · arXiv:2608.15273</i> — <a href="https://flask.palletsprojects.com">Flask</a> · <a href="https://ai.google.dev">Gemini API</a> · <a href="https://react.dev">React</a> · memory graph</sub></p>
 
-</details>
+<br clear="left">
+
+<!-- PANCARATNA:END -->
+
+<!-- ABHYASA:START -->
+
+<a id="abhyasa"></a>
+<p><img src="assets/title-abhyasa.svg" width="100%" alt="Abhyāsa (abhyāsa — practice)"></p>
+
+<p><img src="assets/art/dab-python.webp" height="12" alt="Python">&nbsp; <b><a href="https://github.com/Aaryan1524/FocusLedger">FocusLedger</a></b> &nbsp;<sub>★ 2 · Python · 13 days</sub><br><sub>Local-only session tracker: on-device Gemma 12B and Apple Vision OCR.</sub></p>
+
+<p><img src="assets/art/dab-javascript.webp" height="12" alt="JavaScript">&nbsp; <b><a href="https://github.com/Aaryan1524/UnslopAI">UnslopAI</a></b> &nbsp;<sub>JavaScript · 16 days</sub><br><sub>Visual-DNA extraction, style-tile checkpoints and 8-axis design QA for agents.</sub></p>
+
+<p><img src="assets/art/dab-python.webp" height="12" alt="Python">&nbsp; <b><a href="https://github.com/Aaryan1524/EOAI">EOAI</a></b> &nbsp;<sub>Python · 22 days</sub><br><sub>Pre-registered blind test of regret-guided self-improvement on a stateful tool-calling agent.</sub></p>
+
+<p><img src="assets/art/dab-rust.webp" height="12" alt="Rust">&nbsp; <b><a href="https://github.com/Aaryan1524/ReccursiveCommits">Recursive Commits</a></b> &nbsp;<sub>Rust · 2 months</sub><br><sub>Offline-first Rust CLI that schedules verified changes across Git repositories.</sub></p>
+
+<p><img src="assets/art/dab-python.webp" height="12" alt="Python">&nbsp; <b><a href="https://github.com/Aaryan1524/Shadow-PrincetonHacks-Education-Track-">Shadow</a></b> &nbsp;<sub>Python · 5 months</sub><br><sub>Meta Ray-Ban smart-glasses coach with real-time CV and audio feedback.</sub></p>
+
+<p><img src="assets/art/dab-python.webp" height="12" alt="Python">&nbsp; <b><a href="https://github.com/Aaryan1524/ClaudeSentinel">Claude Sentinel</a></b> &nbsp;<sub>★ 8 · Python · 5 months</sub><br><sub>macOS daemon that alerts you the instant your Claude usage window resets.</sub></p>
+
+<p><img src="assets/art/dab-python.webp" height="12" alt="Python">&nbsp; <b><a href="https://github.com/Aaryan1524/Personal_trading">Personal Trading</a></b> &nbsp;<sub>Python · 6 months</sub><br><sub>Quantitative market scenario modeling.</sub></p>
+
+<p><img src="assets/art/dab-typescript.webp" height="12" alt="TypeScript">&nbsp; <b><a href="https://github.com/Aaryan1524/AI-loan-Repayment-">AI Loan Repayment</a></b> &nbsp;<sub>TypeScript · 9 months</sub><br><sub>Repayment scenario dashboard on Next.js, Supabase and Claude.</sub></p>
+
+<p><img src="assets/art/dab-python.webp" height="12" alt="Python">&nbsp; <b><a href="https://github.com/Aaryan1524/RepoParser">RepoParser</a></b> &nbsp;<sub>Python · 10 months</sub><br><sub>RAG pipeline over an ingested GitHub repository.</sub></p>
+
+<!-- ABHYASA:END -->
+
+<!-- TAPAS:START -->
+
+<a id="tapas"></a>
+<p><img src="assets/title-tapas.svg" width="100%" alt="Tapas (tapas — sustained effort)"></p>
+
+<p align="center"><img src="assets/tapas.svg" width="100%" alt="Commits by project, Jan – Dec 2026: 1,462 across 36 public repositories, plus 539 private contributions. Umber is everything else. Largest layers: Visualize (250), Recursive Commits (188), AccountableAI (123), Flow (122), Te Vārtā (119), Litigence (93), FocusLedger (75)."></p>
+
+<!-- TAPAS:END -->
+
+<!-- JIJNASA:START -->
+
+<a id="jijnasa"></a>
+<p><img src="assets/title-jijnasa.svg" width="100%" alt="Jijñāsā (jijñāsā — the desire to know)"></p>
+
+<a href="https://aaryan1524.github.io/Visualize"><img src="assets/art/plate-easel.webp" align="left" height="180" alt="Oil study of an easel whose canvas already holds the figure"></a>
+
+<h3><a href="https://github.com/Aaryan1524/Visualize">Visualize, by default</a></h3>
+<p><sub>Visualize should become the default way an AI agent explains something visually. Someone asks, the right figure appears, and they never need to know Visualize exists. That’s what I’m building toward.</sub><br><sub><i>Now</i> — <a href="https://github.com/Aaryan1524/Visualize">Visualize</a> · <a href="https://aaryan1524.github.io/Visualize">live ↗</a></sub></p>
+
+<br clear="left">
+
+<img src="assets/art/plate-spiral.webp" align="left" height="180" alt="Oil study of a golden logarithmic spiral">
+
+<h3>Recursive self-improvement</h3>
+<p><sub>Working out how AI agents can reliably improve themselves, building on EOAI’s pre-registered blind tests of regret-guided self-improvement.</sub><br><sub><i>Next</i> — <a href="https://github.com/Aaryan1524/EOAI">EOAI</a> · <a href="https://github.com/ozr0013/AccountableAI">AccountableAI</a></sub></p>
+
+<br clear="left">
+
+<!-- JIJNASA:END -->
 
 <!-- FOOTER:START -->
 
-<p><sub><strong>Stack:</strong> Python · TypeScript · Swift · Rust · C# / .NET · Java · FastAPI · ASP.NET Core · React · Next.js · Three.js · Neo4j · PostgreSQL · Supabase · Kafka · LangGraph · Claude API · Gemini API · Docker · AWS</sub></p>
+<p align="right"><img src="assets/signature.svg" width="200" alt="इति — signed, Aaryan"></p>
 
-<p>[aaryangajula.com](https://aaryangajula.com) · [www.tevarta.com](https://www.tevarta.com) · [X](https://x.com/aaryangajulaa) · [LinkedIn](https://www.linkedin.com/in/aaryangajula) · [aaryangajula17@gmail.com](mailto:aaryangajula17@gmail.com)</p>
-
-<p><sub><em>Hero painted via structure-tensor impasto over <code>ironman.glb</code> + dipole field <code>r = L sin²θ</code>. Typography set in Ballet, IBM Plex Serif &amp; JetBrains Mono; telemetry rebuilt nightly by GitHub Actions.</em></sub></p>
+<p align="center"><a href="https://aaryangajula.com">aaryangajula.com</a> · <a href="https://www.tevarta.com">tevarta.com</a> · <a href="https://x.com/aaryangajulaa">X</a> · <a href="https://www.linkedin.com/in/aaryangajula">LinkedIn</a> · <a href="mailto:aaryangajula17@gmail.com">Email</a></p>
 
 <!-- FOOTER:END -->

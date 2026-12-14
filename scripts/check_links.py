@@ -16,7 +16,7 @@ from pathlib import Path
 import ghapi
 
 ROOT = Path(__file__).resolve().parent.parent
-LINK = re.compile(r"\[[^\]]*\]\((https?://[^)\s]+)\)")
+LINK = re.compile(r"\[[^\]]*\]\((https?://[^)\s]+)\)|href=\"(https?://[^\"]+)\"")
 
 
 # LinkedIn returns 999 to anything that is not a browser. It is not a 404.
@@ -48,7 +48,7 @@ def status(url: str) -> int:
 
 
 def main() -> int:
-    urls = sorted(set(LINK.findall((ROOT / "README.md").read_text())))
+    urls = sorted({a or b for a, b in LINK.findall((ROOT / "README.md").read_text())})
     bad = []
     for url in urls:
         code = status(url)

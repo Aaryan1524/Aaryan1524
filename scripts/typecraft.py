@@ -29,6 +29,10 @@ FONT_SPECS: dict[str, tuple[str, int, str, str]] = {
     "serif-semibold": ("IBM Plex Serif", 600, "normal", "IBMPlexSerif-600-normal.ttf"),
     "mono": ("JetBrains Mono", 400, "normal", "JetBrainsMono-400-normal.ttf"),
     "mono-medium": ("JetBrains Mono", 500, "normal", "JetBrainsMono-500-normal.ttf"),
+    "sans": ("Figtree", 400, "normal", "Figtree-400-normal.ttf"),
+    "sans-medium": ("Figtree", 500, "normal", "Figtree-500-normal.ttf"),
+    "sans-semibold": ("Figtree", 600, "normal", "Figtree-600-normal.ttf"),
+    "deva": ("Tiro Devanagari Sanskrit", 400, "normal", "TiroDevanagariSanskrit-400-normal.ttf"),
 }
 
 
@@ -97,7 +101,8 @@ def subset_woff2_b64(font_key: str, text: str) -> str:
     chars = "".join(sorted(set(text + " ")))
     options = subset.Options()
     options.flavor = "woff2"
-    options.layout_features = ["kern", "liga", "ccmp", "mark", "mkmk"]
+    # Devanagari conjuncts (ञ्च, ज्ञ, त्र) need every shaping feature; Latin needs only a few.
+    options.layout_features = ["*"] if font_key == "deva" else ["kern", "liga", "ccmp", "mark", "mkmk"]
     options.desubroutinize = True
     options.hinting = False
     options.drop_tables += ["DSIG", "GDEF"] if font_key.startswith("mono") else ["DSIG"]

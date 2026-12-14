@@ -12,7 +12,3 @@ Internal hygiene notes. Nothing here is published.
 - **Aaryan1524/RepoParser** — no topics
 - **Aaryan1524/AI-loan-Repayment-** — no description; no topics
 - **Aaryan1524/Personal_trading** — no description; no topics
-
-## Detection conflicts
-
-- None.

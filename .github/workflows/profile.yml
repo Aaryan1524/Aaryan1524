@@ -30,7 +30,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install pyyaml fonttools brotli
+      - run: pip install pyyaml fonttools brotli numpy pillow
 
       - name: Build
         env:
@@ -54,6 +54,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No change."
           else
-            git commit -m "chore(profile): nightly Atelier HUD rebuild"
+            git commit -m "chore(profile): nightly Atelier rebuild"
             git push
           fi

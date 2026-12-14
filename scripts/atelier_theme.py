@@ -1,14 +1,8 @@
-"""Shared minimal editorial palette & typography tokens (transparent, unboxed).
+"""Shared palette tokens for the Atelier profile plates (transparent, unboxed).
 
-Derived directly from Aaryan's Alla Prima oil-painted Iron Man:
-  - Warm Ivory / Deep Obsidian ink
-  - Stark Gold (headline metrics, splines, subtle mathematical constructions)
-  - Suit Crimson (used sparingly: live dot, peak extremum, hairline ticks)
-  - Arc Glow (reserved for the Arc Reactor & active 'Now' node)
-
-Every SVG canvas is 100% transparent (no outer boxes, no borders, no HUD frames)
-and adapts cleanly between GitHub Dark (#0d1117) and GitHub Light (#ffffff) via
-CSS prefers-color-scheme (with optional theme override for static previews).
+Ivory and obsidian ink, one gold accent, crimson only inside the paintings.
+Every plate adapts between GitHub dark (#0d1117) and light (#ffffff) through
+prefers-color-scheme.
 """
 
 from __future__ import annotations
@@ -19,9 +13,9 @@ W = 840
 DARK = {
     "ink": "#f3f0e9",
     "ink2": "#b7b3aa",
-    "muted": "#7d7a73",
+    "muted": "#8f8b83",
     "faint": "#4d4b46",
-    "gold": "#eab963",
+    "gold": "#d4a656",
     "gold_dim": "rgba(234, 185, 99, 0.28)",
     "crimson": "#e03a4b",
     "arc": "#8ee6ff",
@@ -33,10 +27,10 @@ DARK = {
 # Light mode (GitHub #ffffff)
 LIGHT = {
     "ink": "#161614",
-    "ink2": "#4a4843",
-    "muted": "#706d65",
+    "ink2": "#3f3d39",
+    "muted": "#6b675f",
     "faint": "#a39f96",
-    "gold": "#a67924",
+    "gold": "#9a6e22",
     "gold_dim": "rgba(166, 121, 36, 0.24)",
     "crimson": "#c42838",
     "arc": "#2388b0",
