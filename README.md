@@ -11,8 +11,8 @@
 <!-- STATS:START -->
 
 <p align="center">
-  <a href="https://github.com/Aaryan1524/Visualize"><img src="assets/stat-stars.svg" width="24%" alt="2,090 ★ — Visualize stars in 34 days"></a>
-  <a href="#saksi"><img src="assets/stat-views.svg" width="24%" alt="18,750 — Visualize views since Nov 30"></a>
+  <a href="https://github.com/Aaryan1524/Visualize"><img src="assets/stat-stars.svg" width="24%" alt="2,130 ★ — Visualize stars in 35 days"></a>
+  <a href="#saksi"><img src="assets/stat-views.svg" width="24%" alt="21,047 — Visualize views since Nov 30"></a>
   <a href="https://github.com/ozr0013/AccountableAI"><img src="assets/stat-calhacks.svg" width="24%" alt="1st — Cal Hacks 13.0 · Microsoft track"></a>
   <a href="https://arxiv.org/abs/2608.15273"><img src="assets/stat-arxiv.svg" width="24%" alt="arXiv — first-author paper, 2026"></a>
 </p>
@@ -79,7 +79,7 @@
 <details>
 <summary><sub>More projects (2)</sub></summary>
 
-<p><img src="assets/art/dab-python.webp" height="12" alt="Python">&nbsp; <b><a href="https://github.com/Aaryan1524/FocusLedger">FocusLedger</a></b> &nbsp;<sub>★ 2 · Python · 14 days</sub><br><sub>Local-only session tracker: on-device Gemma 12B and Apple Vision OCR.</sub></p>
+<p><img src="assets/art/dab-python.webp" height="12" alt="Python">&nbsp; <b><a href="https://github.com/Aaryan1524/FocusLedger">FocusLedger</a></b> &nbsp;<sub>★ 2 · Python · 15 days</sub><br><sub>Local-only session tracker: on-device Gemma 12B and Apple Vision OCR.</sub></p>
 
 <p><img src="assets/art/dab-python.webp" height="12" alt="Python">&nbsp; <b><a href="https://github.com/Aaryan1524/ClaudeSentinel">Claude Sentinel</a></b> &nbsp;<sub>★ 8 · Python · 5 months</sub><br><sub>macOS daemon that alerts you the instant your Claude usage window resets.</sub></p>
 
@@ -120,7 +120,7 @@
 <a id="saksi"></a>
 <p><img src="assets/title-saksi.svg" width="100%" alt="Sākṣī (Visualize in the wild)"></p>
 
-<p><a href="https://github.com/Aaryan1524/Visualize"><img src="assets/saksi.svg" width="100%" alt="Visualize, busiest 14 days (Nov 30 – Dec 13): 10,848 unique visitors to the repo, 3,616 unique people cloned it (1 in 3 visitors). How people found Visualize: Reddit 1,839, X 1,520, Google 1,098, GitHub 389, YouTube 149, Threads 82, Trendshift 59, Hacker News 42."></a></p>
+<p><a href="https://github.com/Aaryan1524/Visualize"><img src="assets/saksi.svg" width="100%" alt="Visualize, busiest 14 days (Dec 2 – Dec 15): 11,823 unique visitors to the repo, 4,290 unique people cloned it (1 in 3 visitors). How people found Visualize: Reddit 1,834, X 1,573, Google 1,474, GitHub 478, YouTube 154, Threads 82, Trendshift 59."></a></p>
 
 <!-- SAKSI:END -->
 
