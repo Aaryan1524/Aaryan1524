@@ -11,8 +11,8 @@
 <!-- STATS:START -->
 
 <p align="center">
-  <a href="https://github.com/Aaryan1524/Visualize"><img src="assets/stat-stars.svg" width="24%" alt="2,130 ★ — Visualize stars in 35 days"></a>
-  <a href="#saksi"><img src="assets/stat-views.svg" width="24%" alt="21,047 — Visualize views since Nov 30"></a>
+  <a href="https://github.com/Aaryan1524/Visualize"><img src="assets/stat-stars.svg" width="24%" alt="2,173 ★ — Visualize stars in 36 days"></a>
+  <a href="#saksi"><img src="assets/stat-views.svg" width="24%" alt="22,371 — Visualize views since Nov 30"></a>
   <a href="https://github.com/ozr0013/AccountableAI"><img src="assets/stat-calhacks.svg" width="24%" alt="1st — Cal Hacks 13.0 · Microsoft track"></a>
   <a href="https://arxiv.org/abs/2608.15273"><img src="assets/stat-arxiv.svg" width="24%" alt="arXiv — first-author paper, 2026"></a>
 </p>
@@ -68,7 +68,7 @@
 <a id="abhyasa"></a>
 <p><img src="assets/title-abhyasa.svg" width="100%" alt="Abhyāsa (other projects)"></p>
 
-<p><img src="assets/art/dab-javascript.webp" height="12" alt="JavaScript">&nbsp; <b><a href="https://github.com/Aaryan1524/UnslopAI">UnslopAI</a></b> &nbsp;<sub>JavaScript · 18 days</sub><br><sub>Visual-DNA extraction, style-tile checkpoints and 8-axis design QA for agents.</sub></p>
+<p><img src="assets/art/dab-javascript.webp" height="12" alt="JavaScript">&nbsp; <b><a href="https://github.com/Aaryan1524/UnslopAI">UnslopAI</a></b> &nbsp;<sub>JavaScript · 19 days</sub><br><sub>Visual-DNA extraction, style-tile checkpoints and 8-axis design QA for agents.</sub></p>
 
 <p><img src="assets/art/dab-rust.webp" height="12" alt="Rust">&nbsp; <b><a href="https://github.com/Aaryan1524/ReccursiveCommits">Recursive Commits</a></b> &nbsp;<sub>Rust · 2 months</sub><br><sub>Offline-first Rust CLI that schedules verified changes across Git repositories.</sub></p>
 
@@ -79,7 +79,7 @@
 <details>
 <summary><sub>More projects (2)</sub></summary>
 
-<p><img src="assets/art/dab-python.webp" height="12" alt="Python">&nbsp; <b><a href="https://github.com/Aaryan1524/FocusLedger">FocusLedger</a></b> &nbsp;<sub>★ 2 · Python · 15 days</sub><br><sub>Local-only session tracker: on-device Gemma 12B and Apple Vision OCR.</sub></p>
+<p><img src="assets/art/dab-python.webp" height="12" alt="Python">&nbsp; <b><a href="https://github.com/Aaryan1524/FocusLedger">FocusLedger</a></b> &nbsp;<sub>★ 2 · Python · 16 days</sub><br><sub>Local-only session tracker: on-device Gemma 12B and Apple Vision OCR.</sub></p>
 
 <p><img src="assets/art/dab-python.webp" height="12" alt="Python">&nbsp; <b><a href="https://github.com/Aaryan1524/ClaudeSentinel">Claude Sentinel</a></b> &nbsp;<sub>★ 8 · Python · 5 months</sub><br><sub>macOS daemon that alerts you the instant your Claude usage window resets.</sub></p>
 
@@ -120,7 +120,7 @@
 <a id="saksi"></a>
 <p><img src="assets/title-saksi.svg" width="100%" alt="Sākṣī (Visualize in the wild)"></p>
 
-<p><a href="https://github.com/Aaryan1524/Visualize"><img src="assets/saksi.svg" width="100%" alt="Visualize, busiest 14 days (Dec 2 – Dec 15): 11,823 unique visitors to the repo, 4,290 unique people cloned it (1 in 3 visitors). How people found Visualize: Reddit 1,834, X 1,573, Google 1,474, GitHub 478, YouTube 154, Threads 82, Trendshift 59."></a></p>
+<p><a href="https://github.com/Aaryan1524/Visualize"><img src="assets/saksi.svg" width="100%" alt="Visualize, busiest 14 days (Dec 3 – Dec 16): 12,414 unique visitors to the repo, 4,764 unique people cloned it (1 in 3 visitors). How people found Visualize: Reddit 1,823, Google 1,756, X 1,580, GitHub 551, YouTube 156, Threads 82, Trendshift 59."></a></p>
 
 <!-- SAKSI:END -->
 
