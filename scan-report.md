@@ -1,6 +1,6 @@
 # Scan report
 
-Generated 2026-12-22 by `scripts/build.py`.
+Generated 2026-12-23 by `scripts/build.py`.
 Internal hygiene notes. Nothing here is published.
 
 ## Listed repos needing attention
