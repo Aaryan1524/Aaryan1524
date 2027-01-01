@@ -11,8 +11,8 @@
 <!-- STATS:START -->
 
 <p align="center">
-  <a href="https://github.com/Aaryan1524/Visualize"><img src="assets/stat-stars.svg" width="24%" alt="3,431 ★ — Visualize stars in 50 days"></a>
-  <a href="#saksi"><img src="assets/stat-views.svg" width="24%" alt="45,430 — Visualize views since Nov 30"></a>
+  <a href="https://github.com/Aaryan1524/Visualize"><img src="assets/stat-stars.svg" width="24%" alt="3,476 ★ — Visualize stars in 51 days"></a>
+  <a href="#saksi"><img src="assets/stat-views.svg" width="24%" alt="46,593 — Visualize views since Nov 30"></a>
   <a href="https://github.com/ozr0013/AccountableAI"><img src="assets/stat-calhacks.svg" width="24%" alt="1st — Cal Hacks 13.0 · Microsoft track"></a>
   <a href="https://arxiv.org/abs/2608.15273"><img src="assets/stat-arxiv.svg" width="24%" alt="arXiv — first-author paper, 2026"></a>
 </p>
@@ -79,7 +79,7 @@
 <details>
 <summary><sub>More projects (2)</sub></summary>
 
-<p><img src="assets/art/dab-python.webp" height="12" alt="Python">&nbsp; <b><a href="https://github.com/Aaryan1524/FocusLedger">FocusLedger</a></b> &nbsp;<sub>★ 2 · Python · 1 month</sub><br><sub>Local-only session tracker: on-device Gemma 12B and Apple Vision OCR.</sub></p>
+<p><img src="assets/art/dab-python.webp" height="12" alt="Python">&nbsp; <b><a href="https://github.com/Aaryan1524/FocusLedger">FocusLedger</a></b> &nbsp;<sub>★ 2 · Python · today</sub><br><sub>Local-only session tracker: on-device Gemma 12B and Apple Vision OCR.</sub></p>
 
 <p><img src="assets/art/dab-python.webp" height="12" alt="Python">&nbsp; <b><a href="https://github.com/Aaryan1524/ClaudeSentinel">Claude Sentinel</a></b> &nbsp;<sub>★ 8 · Python · 6 months</sub><br><sub>macOS daemon that alerts you the instant your Claude usage window resets.</sub></p>
 
